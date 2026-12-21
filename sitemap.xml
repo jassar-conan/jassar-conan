@@ -1,52 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/index.html</loc>
+    <loc>https://jassar-conan.github.io/jassar-conan/index.html</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/conan.html</loc>
+    <loc>https://jassar-conan.github.io/jassar-conan/conan.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/conan-2.html</loc>
+    <loc>https://jassar-conan.github.io/jassar-conan/conan-2.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/conan-3.html</loc>
+    <loc>https://jassar-conan.github.io/jassar-conan/conan-3.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/conan-guide.html</loc>
+    <loc>https://jassar-conan.github.io/jassar-conan/conan-guide.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/kaito.html</loc>
+    <loc>https://jassar-conan.github.io/jassar-conan/kaito.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/conan-songs.html</loc>
+    <loc>https://jassar-conan.github.io/jassar-conan/conan-songs.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>  
   <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/comments.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/googleca486fbb255fa74c.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://majestic-seahorse-23809f.netlify.app/offline.html</loc>
+    <loc>https://jassar-conan.github.io/jassar-conan/comments.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
