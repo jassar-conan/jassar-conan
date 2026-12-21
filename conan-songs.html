@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b17">
+  <meta name="description" content="مكتبة أغاني المحقق كونان: شارات البداية والنهاية والموسيقى التصويرية، مع مشغل صوت داخل الصفحة يدعم التشغيل العشوائي والتكرار واختصارات لوحة المفاتيح.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="أغاني المحقق كونان | GG Gaming">
+  <meta property="og:description" content="مكتبة أغاني المحقق كونان: شارات البداية والنهاية والموسيقى التصويرية، مع مشغل صوت داخل الصفحة.">
+  <meta property="og:locale" content="ar_AR">
+  <meta name="twitter:card" content="summary">
+  <title>أغاني المحقق كونان | GG Gaming</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{color-scheme:dark;--bg:#090b17;--surface:#101626;--surface2:#171f34;--text:#f4f5ff;--muted:#a8b1c8;--line:rgba(255,255,255,.09);--cyan:#62e6f5;--purple:#a78bfa;--pink:#f472b6;--gold:#f6c85f;--radius:20px;--shadow:0 24px 70px rgba(0,0,0,.35)}
+    *{box-sizing:border-box}
+    /* إصلاح: خاصية hidden كانت تُتجاوز بسبب display:grid في الأنماط أدناه */
+    [hidden]{display:none!important}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;padding-bottom:25px;background:radial-gradient(ellipse at 12% 6%,rgba(99,102,241,.16),transparent 31rem),radial-gradient(ellipse at 86% 16%,rgba(244,114,182,.1),transparent 30rem),var(--bg);color:var(--text);font-family:'Cairo','Tajawal',sans-serif;line-height:1.65}
+    a{color:inherit}button,input{font:inherit}
+    :focus-visible{outline:2px solid rgba(98,230,245,.65);outline-offset:2px;border-radius:8px}
+    ::selection{background:rgba(98,230,245,.32);color:#fff}
+    ::-webkit-scrollbar{width:11px;height:11px}
+    ::-webkit-scrollbar-track{background:#0a0e1c}
+    ::-webkit-scrollbar-thumb{background:#26304f;border-radius:8px;border:2px solid #0a0e1c}
+    ::-webkit-scrollbar-thumb:hover{background:#34406a}
+    .skip-link{position:fixed;right:14px;top:-64px;z-index:70;padding:10px 16px;border-radius:12px;background:var(--cyan);color:#081018;font-weight:900;font-size:.8rem;text-decoration:none;transition:top .2s}
+    .skip-link:focus{top:14px}
+    .site-nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px max(4vw,18px);border-bottom:1px solid var(--line);background:rgba(9,11,23,.9);backdrop-filter:blur(18px)}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;white-space:nowrap}.brand img{width:38px;height:38px;object-fit:contain}.brand small{color:var(--muted);font-weight:600}
+    .nav-toggle{display:none;width:40px;height:40px;place-items:center;border:1px solid var(--line);border-radius:11px;background:var(--surface);color:var(--text);cursor:pointer}
+    .nav-links{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.nav-links a{padding:7px 10px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:800;white-space:nowrap;transition:.18s}.nav-links a:hover,.nav-links a.current{background:rgba(98,230,245,.1);color:var(--cyan)}
+    .hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(115deg,rgba(24,22,48,.96),rgba(12,15,32,.91) 48%,rgba(27,13,35,.94));padding:58px max(5vw,22px) 45px}
+    .hero:before,.hero:after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(2px);pointer-events:none}
+    .hero:before{width:370px;height:370px;left:-100px;top:-200px;background:radial-gradient(circle,rgba(98,230,245,.22),transparent 70%)}
+    .hero:after{width:400px;height:400px;right:20%;bottom:-310px;background:radial-gradient(circle,rgba(244,114,182,.18),transparent 70%)}
+    .hero-inner{width:min(1280px,100%);margin:auto;display:grid;grid-template-columns:minmax(0,1fr) 300px;align-items:center;gap:42px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid rgba(98,230,245,.23);border-radius:30px;background:rgba(98,230,245,.07);color:var(--cyan);font-size:.76rem;font-weight:900}
+    .hero h1{margin:16px 0 8px;font-size:clamp(2.2rem,5vw,4.2rem);line-height:1.2;font-weight:900;letter-spacing:-.03em}
+    .hero h1 span{background:linear-gradient(100deg,#fff,var(--cyan),var(--purple),var(--pink));background-clip:text;color:transparent}
+    .hero p{max-width:680px;margin:0;color:var(--muted);font-size:.98rem}
+    .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.hero-pills span{padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:rgba(255,255,255,.035);color:#d5d9e9;font-size:.71rem;font-weight:800}
+    .hero-art{position:relative;display:grid;place-items:center;min-height:245px}
+    .vinyl{position:relative;width:222px;height:222px;border:1px solid rgba(255,255,255,.13);border-radius:50%;background:repeating-radial-gradient(circle,#17192b 0 4px,#242238 5px 6px,#101321 7px 9px);box-shadow:0 24px 60px rgba(0,0,0,.45),0 0 55px rgba(167,139,250,.16);animation:spin 18s linear infinite}
+    .vinyl:before{content:"";position:absolute;inset:28%;border:7px solid #111321;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f9a8d4,var(--pink) 35%,#7545a6 72%,#342853);box-shadow:0 0 30px rgba(244,114,182,.26)}
+    .vinyl:after{content:"";position:absolute;left:calc(50% - 4px);top:calc(50% - 4px);width:8px;height:8px;border-radius:50%;background:#090b17}
+    .note{position:absolute;font-size:2rem;color:var(--cyan);filter:drop-shadow(0 0 14px rgba(98,230,245,.6));animation:float 3.3s ease-in-out infinite}
+    .note.one{right:8px;top:18px}.note.two{left:5px;bottom:22px;color:var(--pink);animation-delay:-1.2s}
+    @keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-10px) rotate(8deg)}}
+    .main{width:min(1280px,92vw);margin:32px auto 150px}
+    .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:17px}
+    .section-head h2{margin:0;font-size:1.35rem;font-weight:900}.section-head p{margin:3px 0 0;color:var(--muted);font-size:.8rem}
+    .count{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.025);color:var(--muted);font-size:.75rem}.count strong{color:var(--text)}
+    .library{overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(145deg,rgba(16,22,38,.92),rgba(11,14,26,.95));box-shadow:var(--shadow)}
+    .library-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:17px;border-bottom:1px solid var(--line)}
+    .filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.filter{min-height:38px;padding:7px 13px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.025);color:var(--muted);font-size:.74rem;font-weight:800;cursor:pointer;transition:.18s}.filter:hover,.filter.active{border-color:rgba(98,230,245,.28);background:rgba(98,230,245,.09);color:var(--cyan)}
+    .search{position:relative;width:min(310px,100%)}.search i{position:absolute;right:13px;top:13px;color:var(--muted);font-size:.8rem}.search input{width:100%;height:42px;padding:0 38px 0 12px;border:1px solid var(--line);border-radius:11px;outline:none;background:#0b1020;color:var(--text);font-size:.8rem}.search input:focus{border-color:rgba(98,230,245,.5)}
+    .song-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding:17px}
+    .song-card{min-width:0;padding:12px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025);transition:.2s;cursor:pointer}.song-card:hover{transform:translateY(-3px);border-color:rgba(98,230,245,.27);background:rgba(98,230,245,.035)}
+    .song-card.playing{border-color:rgba(98,230,245,.45);background:rgba(98,230,245,.06);box-shadow:0 14px 36px rgba(0,0,0,.3),0 0 0 1px rgba(98,230,245,.14)}
+    .song-card.playing .song-text h3{color:var(--cyan)}
+    .cover{position:relative;display:grid;place-items:center;overflow:hidden;width:100%;aspect-ratio:1;border:1px solid rgba(255,255,255,.08);border-radius:11px;background:radial-gradient(circle at 27% 25%,rgba(98,230,245,.3),transparent 38%),radial-gradient(circle at 76% 75%,rgba(244,114,182,.28),transparent 45%),linear-gradient(145deg,#202443,#101321 68%);color:#fff}
+    .cover:before{content:"";position:absolute;width:66%;height:66%;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 40px rgba(167,139,250,.12),inset 0 0 35px rgba(98,230,245,.08)}
+    .cover i{position:relative;z-index:1;font-size:2.2rem;color:rgba(255,255,255,.86);text-shadow:0 4px 22px rgba(0,0,0,.4)}
+    .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .song-type{position:absolute;right:9px;top:9px;padding:5px 8px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(7,10,20,.72);color:#fff;font-size:.62rem;font-weight:900;backdrop-filter:blur(8px)}
+    .song-type.opening{color:#8ff0fb;border-color:rgba(98,230,245,.4)}
+    .song-type.ending{color:#f9a8d4;border-color:rgba(244,114,182,.4)}
+    .song-type.ost{color:#c7b9ff;border-color:rgba(167,139,250,.4)}
+    .now-badge{position:absolute;left:9px;bottom:9px;z-index:2;display:none;align-items:flex-end;gap:3px;height:14px;padding:6px 7px;border-radius:8px;background:rgba(7,10,20,.72);color:var(--cyan);backdrop-filter:blur(8px)}
+    .song-card.playing .now-badge{display:flex}
+    .eq{display:flex;align-items:flex-end;gap:3px;height:14px}
+    .eq i{width:3px;height:5px;border-radius:2px;background:currentColor;animation:eqbar .9s ease-in-out infinite}
+    .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
+    @keyframes eqbar{0%,100%{height:5px}50%{height:14px}}
+    .song-meta{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 2px 3px}.song-text{min-width:0}.song-text h3{overflow:hidden;margin:0;color:var(--text);font-size:.87rem;font-weight:900;text-overflow:ellipsis;white-space:nowrap}.song-text p{overflow:hidden;margin:3px 0 0;color:var(--muted);font-size:.7rem;text-overflow:ellipsis;white-space:nowrap}
+    .play-card{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border:1px solid rgba(98,230,245,.25);border-radius:12px;background:rgba(98,230,245,.1);color:var(--cyan);cursor:pointer;transition:.18s}.play-card:hover{transform:scale(1.05);background:rgba(98,230,245,.17)}
+    .empty-state{display:grid;place-items:center;min-height:310px;padding:38px 18px;text-align:center}.empty-disc{position:relative;display:grid;place-items:center;width:104px;height:104px;margin-bottom:16px;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:repeating-radial-gradient(circle,#181a2a 0 4px,#25243a 5px 6px,#111321 7px 9px);box-shadow:0 15px 45px rgba(0,0,0,.33)}.empty-disc:before{content:"";width:31px;height:31px;border:6px solid #111321;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--pink))}
+    .empty-state h3{margin:0;font-size:1.08rem;font-weight:900}.empty-state p{max-width:420px;margin:7px 0 0;color:var(--muted);font-size:.81rem}
+    .noscript-note{margin:0;padding:22px 17px;color:var(--gold);font-size:.8rem;font-weight:700}
+    .player-dock{position:fixed;right:0;bottom:0;left:0;z-index:40;display:none;align-items:center;gap:18px;padding:12px max(4vw,18px);border-top:1px solid rgba(98,230,245,.18);background:rgba(9,11,23,.96);box-shadow:0 -16px 50px rgba(0,0,0,.35);backdrop-filter:blur(20px)}
+    .player-dock.visible{display:flex}.track-info{display:flex;align-items:center;gap:11px;min-width:190px;max-width:260px}.mini-cover{display:grid;place-items:center;width:46px;height:46px;flex:0 0 46px;border-radius:11px;background:linear-gradient(135deg,rgba(98,230,245,.22),rgba(244,114,182,.2));color:var(--cyan)}.mini-cover img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+    .track-copy{min-width:0}.track-copy strong,.track-copy span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.track-copy strong{font-size:.8rem}.track-copy span{color:var(--muted);font-size:.67rem}
+    .player-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex:0 0 auto}.control{display:grid;place-items:center;width:38px;height:38px;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer}.control:hover{background:rgba(255,255,255,.08)}.control.primary{width:44px;height:44px;background:var(--cyan);color:#081018;font-size:1rem}
+    .control.small{position:relative;color:var(--muted)}
+    .control.small.active{color:var(--gold);background:rgba(246,200,95,.12)}
+    .control .rep-badge{position:absolute;top:3px;right:4px;font-size:.52rem;font-weight:900;color:var(--gold);line-height:1}
+    .timeline{display:flex;align-items:center;gap:9px;flex:1;min-width:120px}.time{min-width:35px;color:var(--muted);font-size:.65rem;text-align:center}.timeline input{width:100%;accent-color:var(--cyan);cursor:pointer}
+    .volume{display:flex;align-items:center;gap:7px;width:112px;color:var(--muted)}.volume input{width:72px;accent-color:var(--purple)}
+    .volume .mute{border:0;padding:2px;background:none;color:inherit;cursor:pointer}
+    .toast{position:fixed;bottom:86px;right:50%;transform:translate(50%,14px);z-index:70;max-width:min(88vw,420px);padding:11px 18px;border:1px solid rgba(244,114,182,.35);border-radius:13px;background:rgba(20,12,24,.94);color:#ffd6ea;font-size:.78rem;font-weight:700;opacity:0;pointer-events:none;transition:.25s;backdrop-filter:blur(12px);text-align:center}
+    .toast.show{opacity:1;transform:translate(50%,0)}
+    .status{padding:8px 16px;border-top:1px solid var(--line);color:var(--muted);font-size:.68rem}
+    .footer{padding:24px 16px;text-align:center;color:var(--muted);font-size:.72rem}
+    @media(max-width:1050px){.hero-inner{grid-template-columns:minmax(0,1fr) 220px;gap:24px}.hero-art{transform:scale(.88)}.nav-links a{font-size:.72rem;padding:6px 8px}}
+    @media(max-width:850px){.site-nav{align-items:center;flex-wrap:wrap;padding:9px 4vw}.nav-toggle{display:grid}.nav-links{display:none;flex:1 0 100%;width:100%;padding:8px 0 2px}.nav-links.open{display:flex}.hero-inner{grid-template-columns:minmax(0,1fr) 180px}.hero-art{transform:scale(.75)}}
+    @media(max-width:680px){.hero{padding:42px 5vw 35px}.hero-inner{display:block}.hero-art{position:absolute;left:-28px;top:12px;transform:scale(.58);transform-origin:top left;opacity:.75}.hero-copy{position:relative;z-index:1}.hero h1{font-size:2.2rem}.hero p{font-size:.86rem}.main{width:94vw;margin:24px auto 140px}.section-head{align-items:flex-start;flex-direction:column}.library-toolbar{align-items:stretch;flex-direction:column;padding:13px}.search{width:100%}.song-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:11px}.song-card{padding:9px}.song-meta{gap:6px}.song-text h3{font-size:.75rem}.play-card{width:36px;height:36px;flex-basis:36px}}
+    @media(max-width:480px){.song-grid{grid-template-columns:1fr}.song-card{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:10px}.song-type{max-width:calc(100% - 18px);padding:3px 6px;font-size:.56rem;line-height:1.35}.cover{grid-row:span 1;width:92px;aspect-ratio:1}.cover i{font-size:1.5rem}.song-meta{align-items:center;padding:0}.song-text h3{font-size:.78rem}.player-dock{display:none;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:9px 4vw 12px}.player-dock.visible{display:grid}.track-info{min-width:0;max-width:none;grid-column:1}.player-controls{grid-column:2;grid-row:1;gap:7px}.timeline{grid-column:1 / -1;grid-row:2}.volume{display:none}.control.small-skip{display:none}.control.small{width:32px;height:32px}.toast{bottom:116px}.empty-state{min-height:280px}.hero-art{opacity:.45}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#library">تخطَّ إلى المكتبة</a>
+  <nav class="site-nav" aria-label="التنقل الرئيسي">
+    <a class="brand" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'"><span>GG GAMING <small>| مكتبة الأغاني</small></span></a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="siteLinks"><i class="fas fa-bars" aria-hidden="true"></i></button>
+    <div class="nav-links" id="siteLinks">
+      <a href="index.html"><i class="fas fa-film" aria-hidden="true"></i> الأفلام</a>
+      <a href="conan.html"><i class="fas fa-play" aria-hidden="true"></i> الحلقات</a>
+      <a href="conan-d.html"><i class="fas fa-microphone-lines" aria-hidden="true"></i> المدبلجة</a>
+      <a href="conan-3.html"><i class="fas fa-fire" aria-hidden="true"></i> الجديدة</a>
+      <a href="conan-2.html"><i class="fas fa-globe" aria-hidden="true"></i> قضايا</a>
+      <a href="kaito.html"><i class="fas fa-hat-wizard" aria-hidden="true"></i> كايتو كيد</a>
+      <a href="conan-guide.html"><i class="fas fa-book-open" aria-hidden="true"></i> شرح كونان</a>
+      <a class="current" href="conan-songs.html" aria-current="page"><i class="fas fa-music" aria-hidden="true"></i> الأغاني</a>
+      <a href="comments.html" class="nav-link"><i class="fas fa-comments" aria-hidden="true"></i><span>التعليقات</span></a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><i class="fas fa-compact-disc" aria-hidden="true"></i> مكتبة الموسيقى · Detective Conan</span>
+        <h1>أغاني <span>المحقق كونان</span></h1>
+        <p>مكان يجمع شارات البداية والنهاية والموسيقى التي رافقت مغامرات كونان. اختر أي مقطع لتشغيله هنا مباشرة.</p>
+        <div class="hero-pills"><span><i class="fas fa-headphones" aria-hidden="true"></i> تشغيل داخل الصفحة</span><span><i class="fas fa-wave-square" aria-hidden="true"></i> افتتاحيات ونهايات</span><span><i class="fas fa-music" aria-hidden="true"></i> موسيقى تصويرية</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="vinyl"></div><i class="fas fa-music note one"></i><i class="fas fa-music note two"></i></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="section-head"><div><h2>مكتبة الأغاني</h2><p>اختَر أغنية لتبدأ، وسيبقى المشغل في أسفل الصفحة. مسافة = تشغيل/إيقاف، الأسهم = تنقّل داخل الأغنية.</p></div><div class="count"><i class="fas fa-compact-disc" aria-hidden="true"></i> <strong id="songCount">0</strong> أغنية</div></div>
+    <section class="library" id="library" aria-label="قائمة أغاني كونان" tabindex="-1">
+      <div class="library-toolbar">
+        <div class="filters" role="group" aria-label="تصنيف الأغاني">
+          <button class="filter active" type="button" data-filter="all">الكل</button>
+          <button class="filter" type="button" data-filter="opening">شارات البداية</button>
+          <button class="filter" type="button" data-filter="ending">شارات النهاية</button>
+          <button class="filter" type="button" data-filter="ost">موسيقى تصويرية</button>
+        </div>
+        <label class="search"><i class="fas fa-magnifying-glass" aria-hidden="true"></i><input id="songSearch" type="search" placeholder="ابحث باسم الأغنية أو الفنان" autocomplete="off"></label>
+      </div>
+      <div class="song-grid" id="songGrid"></div>
+      <div class="empty-state" id="emptyState">
+        <div><div class="empty-disc"><i class="fas fa-music" style="color:#fff;font-size:1.2rem" aria-hidden="true"></i></div><h3 id="emptyTitle">المكتبة جاهزة لأول أغنية</h3><p id="emptyMessage">ستظهر هنا شارات البداية والنهاية والموسيقى التصويرية عند إضافتها إلى المكتبة.</p></div>
+      </div>
+      <noscript><p class="noscript-note">لتشغيل الأغاني والمشغل داخل الصفحة، فعّل JavaScript في المتصفح.</p></noscript>
+      <div class="status" id="listStatus" aria-live="polite">لا توجد أغنيات مضافة حاليًا.</div>
+    </section>
+  </main>
+
+  <section class="player-dock" id="playerDock" aria-label="مشغل الأغاني">
+    <div class="track-info"><div class="mini-cover" id="miniCover"><i class="fas fa-music" aria-hidden="true"></i></div><div class="track-copy"><strong id="nowTitle">اختر أغنية</strong><span id="nowArtist">المشغل جاهز</span></div></div>
+    <div class="player-controls">
+      <button class="control small" id="shuffleBtn" type="button" aria-label="تشغيل عشوائي" aria-pressed="false" title="تشغيل عشوائي"><i class="fas fa-shuffle" aria-hidden="true"></i></button>
+      <button class="control small-skip" id="prevTrack" type="button" aria-label="الأغنية السابقة" title="الأغنية السابقة"><i class="fas fa-backward-step" aria-hidden="true"></i></button>
+      <button class="control primary" id="playPause" type="button" aria-label="تشغيل" title="تشغيل"><i class="fas fa-play" aria-hidden="true"></i></button>
+      <button class="control small-skip" id="nextTrack" type="button" aria-label="الأغنية التالية" title="الأغنية التالية"><i class="fas fa-forward-step" aria-hidden="true"></i></button>
+      <button class="control small" id="repeatBtn" type="button" aria-label="التكرار: مغلق" aria-pressed="false" title="التكرار"><i class="fas fa-repeat" aria-hidden="true"></i></button>
+    </div>
+    <div class="timeline"><span class="time" id="currentTime">0:00</span><input id="seekBar" type="range" min="0" max="1000" value="0" aria-label="موضع الأغنية"><span class="time" id="duration">0:00</span></div>
+    <label class="volume"><button type="button" class="mute" id="muteBtn" aria-label="كتم الصوت"><i class="fas fa-volume-high" id="volumeIcon" aria-hidden="true"></i></button><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="مستوى الصوت"></label>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <footer class="footer">مكتبة أغاني كونان · GG GAMING © 2026</footer>
+
+  <script>
+    // أضف كل أغنية هنا: type = opening أو ending أو ost، و audio رابط ملف الصوت.
+    // مثال: {title:'عنوان الأغنية', artist:'اسم الفنان', type:'opening', season:'الموسم الأول', audio:'songs/song.mp3', cover:'songs/cover.jpg'}
+    const SONGS = [
+      {title:'شارة البداية الجديدة بالعربي', artist:'المحقق كونان', type:'opening', season:'شارة البداية', audio:'https://files.catbox.moe/2weiys.m4a'},
+      {title:'أغنية النهاية بالعربي', artist:'المحقق كونان', type:'ending', season:'شارة النهاية', audio:'https://files.catbox.moe/x9f6k7.webm'},
+      {title:'أغنية البداية بالعربي', artist:'المحقق كونان', type:'opening', season:'شارة البداية', audio:'https://files.catbox.moe/hlh0dd.webm'},
+      {title:'أغنية البداية بالياباني', artist:'المحقق كونان', type:'opening', season:'شارة البداية اليابانية', audio:'https://files.catbox.moe/0t97q6.webm'},
+      {title:'أغنية البداية القديمة بالعربي', artist:'المحقق كونان', type:'opening', season:'شارة البداية القديمة', audio:'https://files.catbox.moe/k83icc.webm'},
+      {title:'Detective Conan Main Theme', artist:'المحقق كونان', type:'ost', season:'الموسيقى التصويرية', audio:'https://files.catbox.moe/6jvbhe.webm'},
+      {title:'DETECTIVE CONAN - ORIGINAL SOUNDTRACK 002', artist:'المحقق كونان', type:'ost', season:'الموسيقى التصويرية 002', audio:'https://files.catbox.moe/fhcur2.webm'},
+      {title:'DETECTIVE CONAN - ORIGINAL SOUNDTRACK 005', artist:'المحقق كونان', type:'ost', season:'الموسيقى التصويرية 005', audio:'https://files.catbox.moe/37u6bu.webm'},
+      {title:'DETECTIVE CONAN - ORIGINAL SOUNDTRACK 011', artist:'المحقق كونان', type:'ost', season:'الموسيقى التصويرية 011', audio:'https://files.catbox.moe/ihuz74.webm'},
+      {title:'sad music', artist:'المحقق كونان', type:'ost', season:'موسيقى حزينة', audio:'https://files.catbox.moe/01j427.webm'},
+      {title:'(Music 2026) (ai)', artist:'المحقق كونان', type:'ost', season:'أغنية AI', audio:'https://files.catbox.moe/xooc1l.webm'},
+      {title:'[Detective Conan] AMV - Soldier', artist:'المحقق كونان', type:'ost', season:'AMV', audio:'https://files.catbox.moe/erx1wp.webm'},
+      {title:'Iori - Kimi ga ireba', artist:'المحقق كونان', type:'opening', season:'شارة البداية اليابانية', audio:'https://files.catbox.moe/n9r5po.webm'},
+      {title:'OST - Sad Version', artist:'المحقق كونان', type:'ost', season:'Sad Version', audio:'https://files.catbox.moe/1crp58.webm'},
+      {title:'Ai no FIRE', artist:'المحقق كونان', type:'opening', season:'شارة البداية اليابانية', audio:'https://files.catbox.moe/au2hxt.webm'},
+      {title:'Winter Bells', artist:'المحقق كونان', type:'opening', season:'شارة البداية اليابانية', audio:'https://files.catbox.moe/bgw2k5.webm'},
+    ];
+
+    const typeLabels = {opening:'شارة بداية', ending:'شارة نهاية', ost:'موسيقى تصويرية'};
+    const STORAGE = {volume:'gg-volume', shuffle:'gg-shuffle', repeat:'gg-repeat', last:'gg-last'};
+    const BASE_TITLE = document.title;
+    const grid = document.getElementById('songGrid');
+    const empty = document.getElementById('emptyState');
+    const audio = document.getElementById('audioPlayer');
+    const dock = document.getElementById('playerDock');
+    const seekBar = document.getElementById('seekBar');
+    const playPauseBtn = document.getElementById('playPause');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const repeatBtn = document.getElementById('repeatBtn');
+    const volumeInput = document.getElementById('volume');
+    const muteBtn = document.getElementById('muteBtn');
+    const volumeIcon = document.getElementById('volumeIcon');
+
+    let activeFilter = 'all';
+    let currentIndex = -1;
+    let isShuffle = false;
+    let repeatMode = 'off'; // off | all | one
+    let cards = []; // بطاقات القائمة الحالية
+    let toastTimer = null;
+    let lastLoudVolume = .85;
+
+    function formatTime(value){
+      if(!Number.isFinite(value)||value<0)return '0:00';
+      const minutes=Math.floor(value/60),seconds=Math.floor(value%60);
+      return minutes+':'+String(seconds).padStart(2,'0');
+    }
+    // توحيد النص العربي للبحث: الهمزات والتاء المربوطة والألف المقصورة والتشكيل
+    function normalizeAr(text){
+      return String(text||'')
+        .toLocaleLowerCase('ar')
+        .replace(/[\u0623\u0625\u0622\u0671]/g,'ا')
+        .replace(/\u0649/g,'ي')
+        .replace(/\u0629/g,'ه')
+        .replace(/[\u064B-\u0652\u0640]/g,'');
+    }
+    function savePref(key,value){try{localStorage.setItem(key,value)}catch(e){}}
+    function loadPrefs(){
+      try{
+        const v=parseFloat(localStorage.getItem(STORAGE.volume));
+        if(Number.isFinite(v))audio.volume=Math.min(1,Math.max(0,v));
+        isShuffle=localStorage.getItem(STORAGE.shuffle)==='1';
+        const r=localStorage.getItem(STORAGE.repeat);
+        if(r==='all'||r==='one')repeatMode=r;
+      }catch(e){}
+    }
+    function toast(message){
+      const el=document.getElementById('toast');
+      el.textContent=message;el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer=setTimeout(function(){el.classList.remove('show')},3800);
+    }
+    function seekBy(delta){
+      if(audio.duration)audio.currentTime=Math.min(audio.duration,Math.max(0,audio.currentTime+delta));
+    }
+    function makeCover(song, compact){
+      const wrap=document.createElement('div');
+      wrap.className=compact?'mini-cover':'cover';
+      if(song.cover){
+        const img=document.createElement('img');
+        img.src=song.cover;img.alt='غلاف '+song.title;img.loading='lazy';img.decoding='async';
+        img.addEventListener('error',function(){img.remove()});
+        wrap.appendChild(img);
+      }else{
+        const icon=document.createElement('i');icon.className='fas fa-music';icon.setAttribute('aria-hidden','true');wrap.appendChild(icon);
+      }
+      return wrap;
+    }
+    function pickNext(dir){
+      const n=SONGS.length;if(!n)return -1;
+      if(isShuffle&&n>1){
+        let r;do{r=Math.floor(Math.random()*n)}while(r===currentIndex);
+        return r;
+      }
+      if(currentIndex<0)return dir>0?0:n-1;
+      return (currentIndex+dir+n)%n;
+    }
+    function updatePlayButton(){
+      const playing=!audio.paused&&!!audio.src;
+      playPauseBtn.innerHTML='<i class="fas fa-'+(playing?'pause':'play')+'" aria-hidden="true"></i>';
+      playPauseBtn.setAttribute('aria-label',playing?'إيقاف مؤقت':'تشغيل');
+      playPauseBtn.title=playing?'إيقاف مؤقت':'تشغيل';
+      if('mediaSession' in navigator){try{navigator.mediaSession.playbackState=playing?'playing':'paused'}catch(e){}}
+    }
+    function applyPlayingState(){
+      cards.forEach(function(entry){
+        const isCurrent=entry.index===currentIndex;
+        entry.card.classList.toggle('playing',isCurrent);
+        const playingNow=isCurrent&&!audio.paused&&!!audio.src;
+        entry.playBtn.innerHTML='<i class="fas fa-'+(playingNow?'pause':'play')+'" aria-hidden="true"></i>';
+        entry.playBtn.setAttribute('aria-label',(playingNow?'إيقاف مؤقت: ':'تشغيل: ')+SONGS[entry.index].title);
+      });
+    }
+    function setMediaSession(song){
+      if(!('mediaSession' in navigator))return;
+      try{
+        navigator.mediaSession.metadata=new MediaMetadata({
+          title:song.title,
+          artist:song.artist||'Detective Conan',
+          album:song.season||typeLabels[song.type]||'Detective Conan'
+        });
+        navigator.mediaSession.setActionHandler('play',function(){audio.play().catch(function(){})});
+        navigator.mediaSession.setActionHandler('pause',function(){audio.pause()});
+        navigator.mediaSession.setActionHandler('previoustrack',function(){playSong(pickNext(-1))});
+        navigator.mediaSession.setActionHandler('nexttrack',function(){playSong(pickNext(1))});
+        navigator.mediaSession.setActionHandler('seekbackward',function(d){seekBy(-(d&&d.seekOffset||10))});
+        navigator.mediaSession.setActionHandler('seekforward',function(d){seekBy((d&&d.seekOffset)||10)});
+        navigator.mediaSession.setActionHandler('seekto',function(d){if(audio.duration&&d&&d.seekTime!=null)audio.currentTime=d.seekTime});
+      }catch(e){}
+    }
+    function playSong(index){
+      const song=SONGS[index];if(!song||!song.audio)return;
+      currentIndex=index;
+      audio.src=song.audio;audio.load();
+      document.getElementById('nowTitle').textContent=song.title;
+      document.getElementById('nowArtist').textContent=[song.artist,song.season].filter(Boolean).join(' · ')||typeLabels[song.type]||'أغنية من كونان';
+      const mini=document.getElementById('miniCover');const replacement=makeCover(song,true);replacement.id='miniCover';mini.replaceWith(replacement);
+      dock.classList.add('visible');
+      document.title=song.title+' — '+BASE_TITLE;
+      savePref(STORAGE.last,String(index));
+      setMediaSession(song);
+      applyPlayingState();
+      const p=audio.play();
+      if(p&&p.catch)p.catch(function(err){
+        if(err&&err.name==='AbortError')return;
+        toast('تعذّر تشغيل هذا المقطع. قد يكون الرابط غير متاح — جرّب مقطعًا آخر.');
+        applyPlayingState();updatePlayButton();
+      });
+    }
+    function togglePlay(){
+      if(currentIndex<0){
+        let start=0;
+        try{
+          const last=parseInt(localStorage.getItem(STORAGE.last),10);
+          if(Number.isInteger(last)&&last>=0&&last<SONGS.length)start=last;
+        }catch(e){}
+        playSong(start);return;
+      }
+      if(audio.paused)audio.play().catch(function(){});else audio.pause();
+    }
+    function onCardActivate(index){
+      if(index===currentIndex&&audio.src){
+        if(audio.paused)audio.play().catch(function(){});else audio.pause();
+      }else playSong(index);
+    }
+    function renderSongs(){
+      const raw=document.getElementById('songSearch').value.trim();
+      const q=normalizeAr(raw);
+      const filtered=SONGS.map(function(song,index){return {song:song,index:index}}).filter(function(item){
+        const song=item.song;
+        const matchType=activeFilter==='all'||song.type===activeFilter;
+        const text=normalizeAr([song.title,song.artist,song.season,typeLabels[song.type]].filter(Boolean).join(' '));
+        return matchType&&(!q||text.includes(q));
+      });
+      grid.replaceChildren();
+      cards=[];
+      document.getElementById('songCount').textContent=String(filtered.length);
+      empty.hidden=filtered.length>0;
+      document.getElementById('emptyTitle').textContent=SONGS.length?'ما لقينا أغاني مطابقة':'المكتبة جاهزة لأول أغنية';
+      document.getElementById('emptyMessage').textContent=SONGS.length?'جرّب كلمة بحث ثانية أو اختر تصنيفًا مختلفًا.':'ستظهر هنا شارات البداية والنهاية والموسيقى التصويرية عند إضافتها إلى المكتبة.';
+      grid.hidden=filtered.length===0;
+      document.getElementById('listStatus').textContent=SONGS.length?('المعروض '+filtered.length+' من '+SONGS.length+' أغنية.'):'لا توجد أغنيات مضافة حاليًا.';
+      filtered.forEach(function(item){
+        const song=item.song,index=item.index;
+        const card=document.createElement('article');card.className='song-card';
+        card.addEventListener('click',function(){onCardActivate(index)});
+        const cover=makeCover(song,false);
+        const tag=document.createElement('span');tag.className='song-type '+(typeLabels[song.type]?song.type:'ost');tag.textContent=typeLabels[song.type]||'أغنية';
+        const nowBadge=document.createElement('span');nowBadge.className='now-badge';nowBadge.setAttribute('aria-hidden','true');
+        nowBadge.innerHTML='<span class="eq"><i></i><i></i><i></i><i></i></span>';
+        cover.appendChild(tag);cover.appendChild(nowBadge);card.appendChild(cover);
+        const meta=document.createElement('div');meta.className='song-meta';
+        const text=document.createElement('div');text.className='song-text';
+        const title=document.createElement('h3');title.dir='auto';title.textContent=song.title;title.title=song.title;
+        const artist=document.createElement('p');artist.dir='auto';artist.textContent=[song.artist,song.season].filter(Boolean).join(' · ')||'المحقق كونان';artist.title=artist.textContent;
+        text.append(title,artist);
+        const play=document.createElement('button');play.className='play-card';play.type='button';play.setAttribute('aria-label','تشغيل '+song.title);
+        play.innerHTML='<i class="fas fa-play" aria-hidden="true"></i>';
+        play.addEventListener('click',function(e){e.stopPropagation();onCardActivate(index)});
+        meta.append(text,play);card.appendChild(meta);grid.appendChild(card);
+        cards.push({card:card,playBtn:play,index:index});
+      });
+      applyPlayingState();
+    }
+    function updateVolumeUI(){
+      volumeInput.value=String(audio.volume);
+      const v=audio.volume;
+      volumeIcon.className='fas fa-'+(v===0?'volume-xmark':(v<.5?'volume-low':'volume-high'));
+      muteBtn.setAttribute('aria-label',v===0?'إلغاء كتم الصوت':'كتم الصوت');
+    }
+    function saveVolume(){savePref(STORAGE.volume,String(audio.volume))}
+    function setVolumeStep(delta){
+      audio.volume=Math.min(1,Math.max(0,Number((audio.volume+delta).toFixed(2))));
+      if(audio.volume>0)lastLoudVolume=audio.volume;
+      updateVolumeUI();saveVolume();
+    }
+    function updateRepeatUI(){
+      const label='التكرار: '+(repeatMode==='one'?'الأغنية الحالية':(repeatMode==='all'?'كل القائمة':'مغلق'));
+      repeatBtn.classList.toggle('active',repeatMode!=='off');
+      repeatBtn.innerHTML='<i class="fas fa-repeat" aria-hidden="true"></i>'+(repeatMode==='one'?'<span class="rep-badge" aria-hidden="true">1</span>':'');
+      repeatBtn.setAttribute('aria-pressed',String(repeatMode!=='off'));
+      repeatBtn.setAttribute('aria-label',label);repeatBtn.title=label;
+    }
+    function updateShuffleUI(){
+      shuffleBtn.classList.toggle('active',isShuffle);
+      shuffleBtn.setAttribute('aria-pressed',String(isShuffle));
+      shuffleBtn.setAttribute('aria-label',isShuffle?'إيقاف التشغيل العشوائي':'تشغيل عشوائي');
+      shuffleBtn.title=isShuffle?'التشغيل العشوائي مفعّل':'تشغيل عشوائي';
+    }
+
+    document.querySelectorAll('.filter').forEach(function(button){
+      button.addEventListener('click',function(){
+        document.querySelector('.filter.active').classList.remove('active');
+        button.classList.add('active');activeFilter=button.dataset.filter;renderSongs();
+      });
+    });
+    document.getElementById('songSearch').addEventListener('input',renderSongs);
+    playPauseBtn.addEventListener('click',togglePlay);
+    document.getElementById('prevTrack').addEventListener('click',function(){if(SONGS.length)playSong(pickNext(-1))});
+    document.getElementById('nextTrack').addEventListener('click',function(){if(SONGS.length)playSong(pickNext(1))});
+    shuffleBtn.addEventListener('click',function(){isShuffle=!isShuffle;savePref(STORAGE.shuffle,isShuffle?'1':'0');updateShuffleUI()});
+    repeatBtn.addEventListener('click',function(){
+      repeatMode=repeatMode==='off'?'all':(repeatMode==='all'?'one':'off');
+      savePref(STORAGE.repeat,repeatMode);updateRepeatUI();
+    });
+    volumeInput.addEventListener('input',function(e){
+      audio.volume=Number(e.target.value);
+      if(audio.volume>0)lastLoudVolume=audio.volume;
+      updateVolumeUI();saveVolume();
+    });
+    muteBtn.addEventListener('click',function(){
+      if(audio.volume>0){lastLoudVolume=audio.volume;audio.volume=0}
+      else audio.volume=lastLoudVolume||.85;
+      updateVolumeUI();saveVolume();
+    });
+    seekBar.addEventListener('input',function(){if(audio.duration)audio.currentTime=(Number(this.value)/1000)*audio.duration});
+    document.addEventListener('keydown',function(e){
+      const t=e.target;
+      if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+      const key=e.key;
+      if(key===' '||key==='Spacebar'||key==='k'||key==='K'){e.preventDefault();togglePlay()}
+      else if((key==='ArrowRight'||key==='l'||key==='L')&&currentIndex>=0){e.preventDefault();seekBy(10)}
+      else if((key==='ArrowLeft'||key==='j'||key==='J')&&currentIndex>=0){e.preventDefault();seekBy(-10)}
+      else if(key==='n'||key==='N'){if(SONGS.length)playSong(pickNext(1))}
+      else if(key==='p'||key==='P'){if(SONGS.length)playSong(pickNext(-1))}
+      else if(key==='m'||key==='M'){muteBtn.click()}
+      else if(key==='ArrowUp'&&currentIndex>=0){e.preventDefault();setVolumeStep(.05)}
+      else if(key==='ArrowDown'&&currentIndex>=0){e.preventDefault();setVolumeStep(-.05)}
+    });
+
+    audio.addEventListener('timeupdate',function(){
+      document.getElementById('currentTime').textContent=formatTime(audio.currentTime);
+      if(audio.duration)seekBar.value=String(Math.round(audio.currentTime/audio.duration*1000));
+    });
+    audio.addEventListener('loadedmetadata',function(){document.getElementById('duration').textContent=formatTime(audio.duration)});
+    audio.addEventListener('waiting',function(){playPauseBtn.innerHTML='<i class="fas fa-circle-notch fa-spin" aria-hidden="true"></i>'});
+    audio.addEventListener('playing',function(){applyPlayingState();updatePlayButton()});
+    audio.addEventListener('play',function(){applyPlayingState();updatePlayButton()});
+    audio.addEventListener('pause',function(){applyPlayingState();updatePlayButton()});
+    audio.addEventListener('error',function(){
+      if(currentIndex>=0&&audio.src)toast('تعذّر تحميل هذا المقطع الصوتي. قد يكون الرابط غير متاح — جرّب مقطعًا آخر.');
+      document.getElementById('duration').textContent='0:00';
+      applyPlayingState();updatePlayButton();
+    });
+    audio.addEventListener('ended',function(){
+      if(!SONGS.length)return;
+      if(repeatMode==='one'){audio.currentTime=0;audio.play().catch(function(){})}
+      else if(repeatMode==='all'||isShuffle||currentIndex<SONGS.length-1)playSong(pickNext(1));
+      else applyPlayingState();
+    });
+
+    document.getElementById('navToggle').addEventListener('click',function(){
+      const menu=document.getElementById('siteLinks'),open=menu.classList.toggle('open');
+      this.setAttribute('aria-expanded',String(open));this.setAttribute('aria-label',open?'إغلاق القائمة':'فتح القائمة');
+      this.innerHTML='<i class="fas fa-'+(open?'xmark':'bars')+'" aria-hidden="true"></i>';
+    });
+    document.getElementById('siteLinks').addEventListener('click',function(e){
+      if(e.target.closest('a')&&window.innerWidth<=850){
+        this.classList.remove('open');const b=document.getElementById('navToggle');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','فتح القائمة');b.innerHTML='<i class="fas fa-bars" aria-hidden="true"></i>';
+      }
+    });
+
+    loadPrefs();
+    updateVolumeUI();
+    updateRepeatUI();
+    updateShuffleUI();
+    updatePlayButton();
+    renderSongs();
+  </script>
+</body>
+</html>

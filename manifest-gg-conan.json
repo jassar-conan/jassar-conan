@@ -1,0 +1,92 @@
+{
+  "id": "./",
+  "name": "GG كونان",
+  "short_name": "GG كونان",
+  "description": "تطبيق GG كونان لمتابعة أفلام وحلقات المحقق كونان ومحتوى الموقع.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#030410",
+  "theme_color": "#030410",
+  "categories": [
+    "entertainment",
+    "movies",
+    "video"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "فيلم عشوائي",
+      "short_name": "عشوائي",
+      "description": "افتح فيلماً عشوائياً فوراً",
+      "url": "./index.html#random",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "الحلقات الجديدة",
+      "short_name": "الحلقات",
+      "description": "شاهد أحدث حلقات المحقق كونان",
+      "url": "./conan-3.html",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "الحلقات المدبلجة",
+      "short_name": "مدبلج",
+      "description": "شاهد الحلقات المدبلجة",
+      "url": "./conan-d.html",
+      "icons": [
+        {
+          "src": "icons/icon-96.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ]
+}
