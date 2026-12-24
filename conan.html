@@ -151,9 +151,17 @@
             color: var(--cyan);
         }
 
-        .ps-chip.ps-manga b { color: var(--ok); }
-        .ps-chip.ps-filler b { color: #ffb02e; }
-        .ps-chip i { font-size: .7rem; }
+        .ps-chip.ps-manga b {
+            color: var(--ok);
+        }
+
+        .ps-chip.ps-filler b {
+            color: #ffb02e;
+        }
+
+        .ps-chip i {
+            font-size: .7rem;
+        }
 
         .nav-links {
             display: flex;
@@ -1179,13 +1187,40 @@
             }
 
             /* --- الفلاتر والإجراءات السريعة --- */
-            .filter-group-label { font-size: .66rem; }
-            .panel-filters { gap: 10px; }
-            .filter-toggle { width: 30px; height: 30px; font-size: .72rem; }
-            .lf-btn { font-size: .7rem; padding: 6px 6px; }
-            .lf-count { font-size: .6rem; min-width: 16px; padding: 0 4px; }
-            .qa-btn { font-size: .68rem; padding: 6px 6px; }
-            .ps-chip { font-size: .72rem; padding: 4px 10px; }
+            .filter-group-label {
+                font-size: .66rem;
+            }
+
+            .panel-filters {
+                gap: 10px;
+            }
+
+            .filter-toggle {
+                width: 30px;
+                height: 30px;
+                font-size: .72rem;
+            }
+
+            .lf-btn {
+                font-size: .7rem;
+                padding: 6px 6px;
+            }
+
+            .lf-count {
+                font-size: .6rem;
+                min-width: 16px;
+                padding: 0 4px;
+            }
+
+            .qa-btn {
+                font-size: .68rem;
+                padding: 6px 6px;
+            }
+
+            .ps-chip {
+                font-size: .72rem;
+                padding: 4px 10px;
+            }
 
             /* --- لوحة الرابط --- */
             .ns-row input {
@@ -1241,45 +1276,146 @@
                 text-align: center;
             }
         }
-        /* ================= متابعة المشاهدة / المشاهد / المفضلة ================= */
-        :root { --gold: #ffc83d; --ok: #2ee59d; }
 
-        .resume-wrap { max-width: 1700px; margin: 18px auto 0; padding: 0 25px; }
-        .resume-wrap[hidden] { display: none; }
+        /* ================= متابعة المشاهدة / المشاهد / المفضلة ================= */
+        :root {
+            --gold: #ffc83d;
+            --ok: #2ee59d;
+        }
+
+        .resume-wrap {
+            max-width: 1700px;
+            margin: 18px auto 0;
+            padding: 0 25px;
+        }
+
+        .resume-wrap[hidden] {
+            display: none;
+        }
+
         .resume-bar {
-            display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
-            background: linear-gradient(90deg, rgba(0,242,254,0.10), rgba(127,0,255,0.10));
-            border: 1px solid var(--panel-border); border-radius: 16px;
-            padding: 14px 20px; backdrop-filter: blur(12px);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: linear-gradient(90deg, rgba(0, 242, 254, 0.10), rgba(127, 0, 255, 0.10));
+            border: 1px solid var(--panel-border);
+            border-radius: 16px;
+            padding: 14px 20px;
+            backdrop-filter: blur(12px);
         }
+
         .resume-ico {
-            width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
-            display: flex; align-items: center; justify-content: center;
-            background: rgba(0,242,254,0.12); border: 1px solid var(--panel-border);
-            color: var(--cyan); font-size: 1.1rem; box-shadow: var(--glow);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 242, 254, 0.12);
+            border: 1px solid var(--panel-border);
+            color: var(--cyan);
+            font-size: 1.1rem;
+            box-shadow: var(--glow);
         }
-        .resume-txt { flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 6px; }
-        .resume-title { font-family: 'Changa', sans-serif; font-size: 1.05rem; font-weight: 700; }
-        .resume-title small { color: var(--text-sub); font-family: 'Readex Pro', sans-serif; font-weight: 400; font-size: .8rem; margin-right: 8px; }
-        .resume-prog { height: 5px; border-radius: 99px; background: rgba(255,255,255,0.12); overflow: hidden; max-width: 380px; }
-        .resume-prog > i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--cyan)); box-shadow: 0 0 10px rgba(0,242,254,.6); }
-        .resume-stats { display: flex; gap: 8px; flex-wrap: wrap; }
+
+        .resume-txt {
+            flex: 1;
+            min-width: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .resume-title {
+            font-family: 'Changa', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 700;
+        }
+
+        .resume-title small {
+            color: var(--text-sub);
+            font-family: 'Readex Pro', sans-serif;
+            font-weight: 400;
+            font-size: .8rem;
+            margin-right: 8px;
+        }
+
+        .resume-prog {
+            height: 5px;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, 0.12);
+            overflow: hidden;
+            max-width: 380px;
+        }
+
+        .resume-prog>i {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--blue), var(--cyan));
+            box-shadow: 0 0 10px rgba(0, 242, 254, .6);
+        }
+
+        .resume-stats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
         .stat-chip {
-            display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 600;
-            padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: .78rem;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
         }
-        .stat-chip.ok i { color: var(--ok); }
-        .stat-chip.fav i { color: var(--gold); }
+
+        .stat-chip.ok i {
+            color: var(--ok);
+        }
+
+        .stat-chip.fav i {
+            color: var(--gold);
+        }
 
         /* فلاتر القائمة */
-        .list-filters { display: flex; gap: 6px; flex-wrap: wrap; }
-        .lf-btn {
-            flex: 1 1 auto; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03);
-            color: var(--text-sub); font-family: inherit; font-size: .76rem; font-weight: 600;
-            padding: 7px 8px; border-radius: 9px; cursor: pointer; transition: .2s; white-space: nowrap;
+        .list-filters {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
         }
-        .lf-btn:hover { color: #fff; border-color: var(--cyan); }
-        .lf-btn.on { color: #000; background: linear-gradient(135deg, var(--cyan), var(--blue)); border-color: transparent; }
+
+        .lf-btn {
+            flex: 1 1 auto;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-sub);
+            font-family: inherit;
+            font-size: .76rem;
+            font-weight: 600;
+            padding: 7px 8px;
+            border-radius: 9px;
+            cursor: pointer;
+            transition: .2s;
+            white-space: nowrap;
+        }
+
+        .lf-btn:hover {
+            color: #fff;
+            border-color: var(--cyan);
+        }
+
+        .lf-btn.on {
+            color: #000;
+            background: linear-gradient(135deg, var(--cyan), var(--blue));
+            border-color: transparent;
+        }
 
         /* ===== شارة العدد داخل أزرار الفلتر ===== */
         .lf-count {
@@ -1296,13 +1432,31 @@
             text-align: center;
         }
 
-        .lf-btn.on .lf-count { background: rgba(0, 0, 0, 0.25); color: #000; }
+        .lf-btn.on .lf-count {
+            background: rgba(0, 0, 0, 0.25);
+            color: #000;
+        }
 
         /* ===== تلوين مخصص لفلاتر النوع (فيلر / مانجا) ===== */
-        .lf-btn[data-t="filler"]:hover { color: #ffd08a; border-color: #ffb02e; }
-        .lf-btn[data-t="filler"].on { color: #000; background: linear-gradient(135deg, #ffb02e, #ff7a2e); }
-        .lf-btn[data-t="manga"]:hover { color: #b8ffe4; border-color: var(--ok); }
-        .lf-btn[data-t="manga"].on { color: #000; background: linear-gradient(135deg, var(--ok), #19c98a); }
+        .lf-btn[data-t="filler"]:hover {
+            color: #ffd08a;
+            border-color: #ffb02e;
+        }
+
+        .lf-btn[data-t="filler"].on {
+            color: #000;
+            background: linear-gradient(135deg, #ffb02e, #ff7a2e);
+        }
+
+        .lf-btn[data-t="manga"]:hover {
+            color: #b8ffe4;
+            border-color: var(--ok);
+        }
+
+        .lf-btn[data-t="manga"].on {
+            color: #000;
+            background: linear-gradient(135deg, var(--ok), #19c98a);
+        }
 
         /* ===== عنوان مجموعة الفلاتر ===== */
         .filter-group-label {
@@ -1315,19 +1469,43 @@
             letter-spacing: .2px;
         }
 
-        .filter-group-label i { color: var(--cyan); font-size: .7rem; }
-
-        /* ===== حاوية الفلاتر القابلة للطي + زر الإخفاء / الإظهار ===== */
-        .panel-filters { display: flex; flex-direction: column; gap: 15px; }
-        .panel-filters.is-hidden { display: none; }
-        .panel-filters.anim-open { animation: pfOpen .28s ease; }
-
-        @keyframes pfOpen {
-            from { opacity: 0; transform: translateY(-8px); }
-            to { opacity: 1; transform: none; }
+        .filter-group-label i {
+            color: var(--cyan);
+            font-size: .7rem;
         }
 
-        .title-icons { display: flex; align-items: center; gap: 8px; }
+        /* ===== حاوية الفلاتر القابلة للطي + زر الإخفاء / الإظهار ===== */
+        .panel-filters {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .panel-filters.is-hidden {
+            display: none;
+        }
+
+        .panel-filters.anim-open {
+            animation: pfOpen .28s ease;
+        }
+
+        @keyframes pfOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        .title-icons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
         .filter-toggle {
             width: 32px;
@@ -1346,13 +1524,31 @@
             flex-shrink: 0;
         }
 
-        .filter-toggle:hover { background: rgba(0, 242, 254, 0.15); box-shadow: var(--glow); }
-        .filter-toggle i { transition: transform .3s ease; }
-        .filter-toggle.collapsed { color: var(--text-sub); border-style: dashed; background: rgba(255, 255, 255, 0.03); }
-        .filter-toggle.collapsed i { transform: rotate(180deg); }
+        .filter-toggle:hover {
+            background: rgba(0, 242, 254, 0.15);
+            box-shadow: var(--glow);
+        }
+
+        .filter-toggle i {
+            transition: transform .3s ease;
+        }
+
+        .filter-toggle.collapsed {
+            color: var(--text-sub);
+            border-style: dashed;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .filter-toggle.collapsed i {
+            transform: rotate(180deg);
+        }
 
         /* ===== الإجراءات السريعة ===== */
-        .quick-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+        .quick-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
 
         .qa-btn {
             flex: 1 1 auto;
@@ -1373,8 +1569,15 @@
             white-space: nowrap;
         }
 
-        .qa-btn:hover { color: var(--cyan); border-color: var(--cyan); background: rgba(0, 242, 254, 0.12); }
-        .qa-btn i { font-size: .72rem; }
+        .qa-btn:hover {
+            color: var(--cyan);
+            border-color: var(--cyan);
+            background: rgba(0, 242, 254, 0.12);
+        }
+
+        .qa-btn i {
+            font-size: .72rem;
+        }
 
         /* ===== شارة مانجا الخضراء ===== */
         .filler-tag.manga-tag {
@@ -1384,54 +1587,172 @@
             box-shadow: 0 0 10px rgba(46, 229, 157, 0.18), inset 0 0 8px rgba(46, 229, 157, 0.08);
         }
 
-        .filler-tag.manga-tag i { color: var(--ok); }
+        .filler-tag.manga-tag i {
+            color: var(--ok);
+        }
 
         /* بطاقات حلقات المانجا */
-        .ep-card.is-manga { border-color: rgba(46, 229, 157, 0.14); }
-        .ep-card.is-manga:hover { border-color: var(--ok); background: rgba(46, 229, 157, 0.07); }
+        .ep-card.is-manga {
+            border-color: rgba(46, 229, 157, 0.14);
+        }
+
+        .ep-card.is-manga:hover {
+            border-color: var(--ok);
+            background: rgba(46, 229, 157, 0.07);
+        }
 
         /* شريحة المانجا المتبقية */
-        .stat-chip.manga-chip { cursor: pointer; transition: .2s; }
-        .stat-chip.manga-chip i { color: var(--ok); }
-        .stat-chip.manga-chip:hover { border-color: var(--ok); color: #b8ffe4; }
+        .stat-chip.manga-chip {
+            cursor: pointer;
+            transition: .2s;
+        }
 
-        .list-empty { text-align: center; color: var(--text-sub); font-size: .85rem; padding: 30px 10px; line-height: 1.9; }
+        .stat-chip.manga-chip i {
+            color: var(--ok);
+        }
+
+        .stat-chip.manga-chip:hover {
+            border-color: var(--ok);
+            color: #b8ffe4;
+        }
+
+        .list-empty {
+            text-align: center;
+            color: var(--text-sub);
+            font-size: .85rem;
+            padding: 30px 10px;
+            line-height: 1.9;
+        }
 
         /* أزرار البطاقة */
         .ep-act {
-            width: 30px; height: 30px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.1);
-            background: rgba(0,0,0,0.35); color: var(--text-sub); font-size: .8rem; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; transition: .2s; flex-shrink: 0; padding: 0;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.35);
+            color: var(--text-sub);
+            font-size: .8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .2s;
+            flex-shrink: 0;
+            padding: 0;
         }
-        .ep-act:hover { color: #fff; border-color: var(--cyan); }
-        .ep-act.chk.on { background: rgba(46,229,157,0.18); border-color: var(--ok); color: var(--ok); box-shadow: 0 0 10px rgba(46,229,157,.3); }
-        .ep-act.star.on { background: rgba(255,200,61,0.16); border-color: var(--gold); color: var(--gold); box-shadow: 0 0 10px rgba(255,200,61,.3); }
+
+        .ep-act:hover {
+            color: #fff;
+            border-color: var(--cyan);
+        }
+
+        .ep-act.chk.on {
+            background: rgba(46, 229, 157, 0.18);
+            border-color: var(--ok);
+            color: var(--ok);
+            box-shadow: 0 0 10px rgba(46, 229, 157, .3);
+        }
+
+        .ep-act.star.on {
+            background: rgba(255, 200, 61, 0.16);
+            border-color: var(--gold);
+            color: var(--gold);
+            box-shadow: 0 0 10px rgba(255, 200, 61, .3);
+        }
+
         .ep-card.is-watched:not(.active) .ep-name,
-        .ep-card.is-watched:not(.active) .ep-badge { opacity: .55; }
-        .ep-card.is-watched .ep-badge { border-color: rgba(46,229,157,.55); }
-        .ep-card.is-resume:not(.active) { border-color: rgba(0,242,254,.35); }
-        .ep-time-tag { font-size: .68rem; color: var(--cyan); font-weight: 600; white-space: nowrap; direction: ltr; }
+        .ep-card.is-watched:not(.active) .ep-badge {
+            opacity: .55;
+        }
+
+        .ep-card.is-watched .ep-badge {
+            border-color: rgba(46, 229, 157, .55);
+        }
+
+        .ep-card.is-resume:not(.active) {
+            border-color: rgba(0, 242, 254, .35);
+        }
+
+        .ep-time-tag {
+            font-size: .68rem;
+            color: var(--cyan);
+            font-weight: 600;
+            white-space: nowrap;
+            direction: ltr;
+        }
 
         /* أزرار شريط التحكم */
-        .cyber-btn.tgl-chk.on { background: rgba(46,229,157,0.18); border-color: var(--ok); color: var(--ok); }
-        .cyber-btn.tgl-star.on { background: rgba(255,200,61,0.16); border-color: var(--gold); color: var(--gold); }
-        .cyber-btn.tgl-chk.on:hover:not(:disabled), .cyber-btn.tgl-star.on:hover:not(:disabled) { color: #000; }
+        .cyber-btn.tgl-chk.on {
+            background: rgba(46, 229, 157, 0.18);
+            border-color: var(--ok);
+            color: var(--ok);
+        }
+
+        .cyber-btn.tgl-star.on {
+            background: rgba(255, 200, 61, 0.16);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .cyber-btn.tgl-chk.on:hover:not(:disabled),
+        .cyber-btn.tgl-star.on:hover:not(:disabled) {
+            color: #000;
+        }
 
         .vp-toast {
-            position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 8;
-            background: rgba(6,10,26,0.9); border: 1px solid var(--panel-border); color: var(--cyan);
-            padding: 8px 16px; border-radius: 10px; font-size: .8rem; font-weight: 600;
-            pointer-events: none; opacity: 0; transition: opacity .3s; white-space: nowrap;
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 8;
+            background: rgba(6, 10, 26, 0.9);
+            border: 1px solid var(--panel-border);
+            color: var(--cyan);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: .8rem;
+            font-weight: 600;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity .3s;
+            white-space: nowrap;
         }
-        .vp-toast.on { opacity: 1; }
 
-        @media (max-width: 1024px) { .resume-wrap { padding: 0 14px; } }
+        .vp-toast.on {
+            opacity: 1;
+        }
+
+        @media (max-width: 1024px) {
+            .resume-wrap {
+                padding: 0 14px;
+            }
+        }
+
         @media (max-width: 600px) {
-            .resume-wrap { padding: 0 10px; margin-top: 12px; }
-            .resume-bar { padding: 12px; gap: 10px; }
-            .resume-bar .cyber-btn { flex: 1 1 100%; justify-content: center; }
-            .ep-act { width: 28px; height: 28px; }
-            .ep-time-tag { display: none; }
+            .resume-wrap {
+                padding: 0 10px;
+                margin-top: 12px;
+            }
+
+            .resume-bar {
+                padding: 12px;
+                gap: 10px;
+            }
+
+            .resume-bar .cyber-btn {
+                flex: 1 1 100%;
+                justify-content: center;
+            }
+
+            .ep-act {
+                width: 28px;
+                height: 28px;
+            }
+
+            .ep-time-tag {
+                display: none;
+            }
         }
     </style>
 </head>
@@ -1455,8 +1776,7 @@
             <a href="index.html" class="nav-link"><i class="fas fa-play"></i><span>الافلام</span></a>
             <a href="conan.html" class="nav-link active-page"><i class="fas fa-play"></i><span>الحلقات</span></a>
             <a href="kaito.html" class="nav-link"><i class="fas fa-hat-wizard"></i><span>كايتو كيد</span></a>
-            <a href="index.html" class="nav-link"><i
-                    class="fas fa-house"></i><span>الرئيسية</span></a>
+            <a href="index.html" class="nav-link"><i class="fas fa-house"></i><span>الرئيسية</span></a>
             <a href="comments.html" class="nav-link"><i class="fas fa-comments"></i><span>التعليقات</span></a>
         </div>
         <button class="nav-hamburger" onclick="document.getElementById('navLinks').classList.toggle('mobile-open')"><i
@@ -1474,8 +1794,11 @@
                 <div class="resume-prog" id="resumeProgWrap" hidden><i id="resumeProg"></i></div>
             </div>
             <div class="resume-stats">
-                <span class="stat-chip ok"><i class="fa-solid fa-circle-check"></i> <span id="statWatched">0</span> مشاهدة</span>
-                <span class="stat-chip manga-chip" id="statMangaChip" role="button" tabindex="0" title="اضغط للانتقال لأول حلقة مانجا غير مشاهد"><i class="fa-solid fa-book-open"></i> <span id="statManga">—</span> مانجا متبقية</span>
+                <span class="stat-chip ok"><i class="fa-solid fa-circle-check"></i> <span id="statWatched">0</span>
+                    مشاهدة</span>
+                <span class="stat-chip manga-chip" id="statMangaChip" role="button" tabindex="0"
+                    title="اضغط للانتقال لأول حلقة مانجا غير مشاهد"><i class="fa-solid fa-book-open"></i> <span
+                        id="statManga">—</span> مانجا متبقية</span>
                 <span class="stat-chip fav"><i class="fa-solid fa-star"></i> <span id="statFav">0</span> مفضلة</span>
             </div>
             <button class="cyber-btn" id="resumeBtn"><i class="fa-solid fa-play"></i> تابع المشاهدة</button>
@@ -1488,7 +1811,11 @@
         <!-- Screen & Controls -->
         <section class="theater-section">
             <div class="screen-frame">
-                <iframe id="mainPlayer" allowfullscreen allow="autoplay; encrypted-media"></iframe>
+                <iframe id="mainPlayer" allowfullscreen allow="autoplay; encrypted-media"
+                    sandbox="allow-scripts allow-same-origin allow-presentation"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                    ></iframe>
 
                 <!-- المشغل المخصص للحلقات المباشرة (.mp4 / .m3u8) -->
                 <div class="vp" id="vp">
@@ -1536,7 +1863,8 @@
                     <div class="ns-box">
                         <i class="fa-solid fa-cloud-arrow-up ns-icon"></i>
                         <h3 id="nsTitle">لا يوجد مشغل لهذه الحلقة بعد</h3>
-                        <p id="nsText">الصق رابط الحلقة المباشر (ينتهي بـ <span dir="ltr">.mp4</span> أو بث <span dir="ltr">.m3u8</span>) وسيعمل فوراً في المشغّل ويُحفظ في متصفحك.</p>
+                        <p id="nsText">الصق رابط الحلقة المباشر (ينتهي بـ <span dir="ltr">.mp4</span> أو بث <span
+                                dir="ltr">.m3u8</span>) وسيعمل فوراً في المشغّل ويُحفظ في متصفحك.</p>
                         <div class="ns-row">
                             <input id="nsInput" type="url" dir="ltr" placeholder="https://files.catbox.moe/xxxxxx.mp4">
                             <button class="cyber-btn" id="nsSave"><i class="fa-solid fa-play"></i> تشغيل وحفظ</button>
@@ -1580,8 +1908,10 @@
                             class="fa-solid fa-chevron-right"></i> الحلقة السابقة</button>
                     <button class="cyber-btn" id="btnNext" onclick="changeEp(1)">الحلقة التالية <i
                             class="fa-solid fa-chevron-left"></i></button>
-                    <button class="cyber-btn tgl-chk" id="btnWatched" title="تحديد الحلقة كمشاهدة (يدوي)"><i class="fa-solid fa-check"></i> <span>تمت المشاهدة</span></button>
-                    <button class="cyber-btn tgl-star" id="btnFav" title="إضافة / إزالة من المفضلة"><i class="fa-regular fa-star"></i> <span>مفضلة</span></button>
+                    <button class="cyber-btn tgl-chk" id="btnWatched" title="تحديد الحلقة كمشاهدة (يدوي)"><i
+                            class="fa-solid fa-check"></i> <span>تمت المشاهدة</span></button>
+                    <button class="cyber-btn tgl-star" id="btnFav" title="إضافة / إزالة من المفضلة"><i
+                            class="fa-regular fa-star"></i> <span>مفضلة</span></button>
                     <button class="cyber-btn" id="btnLink" onclick="openLinkEditor()"
                         title="تغيير / إضافة رابط الحلقة"><i class="fa-solid fa-link"></i> رابط الحلقة</button>
                 </div>
@@ -1601,32 +1931,33 @@
                 </div>
                 <div class="panel-filters" id="panelFilters">
                     <div class="search-cyber">
-                    <input type="text" id="searchInput" placeholder="ادخل رقم الحلقة مباشرة..." inputmode="numeric">
-                    <i class="fa-solid fa-magnifying-glass"></i>
-                </div>
-                <div class="filter-group-label"><i class="fa-solid fa-layer-group"></i> نوع الحلقة</div>
-                <div class="list-filters" id="typeFilters">
-                    <button class="lf-btn on" data-t="all" title="عرض جميع الحلقات (فيلر + مانجا)">الكل</button>
-                    <button class="lf-btn" data-t="manga" title="الحلقات المأخوذة من قصة المانجا الأصلية (كانون)"><i
-                            class="fa-solid fa-book-open"></i> المانجا <b class="lf-count" id="cntManga">—</b></button>
-                    <button class="lf-btn" data-t="filler" title="حلقات أضافها فريق الأنمي وليست من المانجا"><i
-                            class="fa-solid fa-forward"></i> فيلر <b class="lf-count" id="cntFiller">—</b></button>
-                </div>
-                <div class="filter-group-label"><i class="fa-solid fa-sliders"></i> حالة المشاهدة</div>
-                <div class="list-filters" id="listFilters">
-                    <button class="lf-btn on" data-f="all">الكل</button>
-                    <button class="lf-btn" data-f="fav"><i class="fa-solid fa-star"></i> المفضلة</button>
-                    <button class="lf-btn" data-f="watched"><i class="fa-solid fa-check"></i> المشاهدة</button>
-                    <button class="lf-btn" data-f="unwatched">غير المشاهدة</button>
-                </div>
-                <div class="quick-actions">
-                    <button class="qa-btn" id="qaNextManga" title="الانتقال لأول حلقة مانجا لم تُشاهد"><i
-                            class="fa-solid fa-bolt"></i> أول مانجا غير مشاهد</button>
-                    <button class="qa-btn" id="qaRandom" title="فتح حلقة عشوائية"><i class="fa-solid fa-dice"></i>
-                        عشوائية</button>
-                    <button class="qa-btn" id="qaCurrent" title="التمرير إلى الحلقة الحالية في القائمة"><i
-                            class="fa-solid fa-location-crosshairs"></i> الحالية</button>
-                </div>
+                        <input type="text" id="searchInput" placeholder="ادخل رقم الحلقة مباشرة..." inputmode="numeric">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <div class="filter-group-label"><i class="fa-solid fa-layer-group"></i> نوع الحلقة</div>
+                    <div class="list-filters" id="typeFilters">
+                        <button class="lf-btn on" data-t="all" title="عرض جميع الحلقات (فيلر + مانجا)">الكل</button>
+                        <button class="lf-btn" data-t="manga" title="الحلقات المأخوذة من قصة المانجا الأصلية (كانون)"><i
+                                class="fa-solid fa-book-open"></i> المانجا <b class="lf-count"
+                                id="cntManga">—</b></button>
+                        <button class="lf-btn" data-t="filler" title="حلقات أضافها فريق الأنمي وليست من المانجا"><i
+                                class="fa-solid fa-forward"></i> فيلر <b class="lf-count" id="cntFiller">—</b></button>
+                    </div>
+                    <div class="filter-group-label"><i class="fa-solid fa-sliders"></i> حالة المشاهدة</div>
+                    <div class="list-filters" id="listFilters">
+                        <button class="lf-btn on" data-f="all">الكل</button>
+                        <button class="lf-btn" data-f="fav"><i class="fa-solid fa-star"></i> المفضلة</button>
+                        <button class="lf-btn" data-f="watched"><i class="fa-solid fa-check"></i> المشاهدة</button>
+                        <button class="lf-btn" data-f="unwatched">غير المشاهدة</button>
+                    </div>
+                    <div class="quick-actions">
+                        <button class="qa-btn" id="qaNextManga" title="الانتقال لأول حلقة مانجا لم تُشاهد"><i
+                                class="fa-solid fa-bolt"></i> أول مانجا غير مشاهد</button>
+                        <button class="qa-btn" id="qaRandom" title="فتح حلقة عشوائية"><i class="fa-solid fa-dice"></i>
+                            عشوائية</button>
+                        <button class="qa-btn" id="qaCurrent" title="التمرير إلى الحلقة الحالية في القائمة"><i
+                                class="fa-solid fa-location-crosshairs"></i> الحالية</button>
+                    </div>
                 </div><!-- /panel-filters -->
             </div>
 
@@ -2579,12 +2910,12 @@
             932: "https://megamax.me/e/tqMxgPKwtPwA0",
             933: "https://megamax.me/e/GmuFdxyzubvI3",
             934: "https://megamax.me/e/944sRU9tJ888N",
-            935: "https://megamax.me/e/2NIDXP5WBXuuI",
-            936: "https://megamax.me/e/gsX31butm5m9n",
-            937: "https://megamax.me/e/TcvFzEVLrwOtQ",
-            938: "https://megamax.me/e/2x9MupEUWlhvk",
-            939: "https://megamax.me/e/gcgamldF4UMY4",
-            940: "https://megamax.me/e/WltlUECHmuWVO",
+            935: "https://cdn-cms.f-static.com/uploads/2149281/normal_5cceeb12b4a31.mp4",// https://megamax.me/e/2NIDXP5WBXuuI
+            936: "https://cdn-cms.f-static.com/uploads/2149281/normal_5cceea62c5896.mp4",//https://megamax.me/e/gsX31butm5m9n
+            937: "https://cdn-cms.f-static.com/uploads/2149281/normal_5ccdf7ebbb3af.mp4",//https://megamax.me/e/TcvFzEVLrwOtQ
+            938: "https://cdn-cms.f-static.com/uploads/2149281/normal_5ccdf74ac2b40.mp4",//https://megamax.me/e/2x9MupEUWlhvk
+            939: "https://cdn-cms.f-static.com/uploads/2149281/normal_5ccdf95a3c5b7.mp4",//https://megamax.me/e/gcgamldF4UMY4
+            940: "https://cdn-cms.f-static.com/uploads/2149281/normal_5cd71e0273a83.mp4",//https://megamax.me/e/WltlUECHmuWVO
             941: "https://files.fm/f/wczd23np8v?hide_header=true&hide_menus=false",
             942: "https://files.fm/f/jrw7tzpzrc?hide_header=true&hide_menus=false",
             943: "https://megamax.me/e/SAPf7vajyKIRJ",
@@ -2724,24 +3055,24 @@
             1077: "https://files.fm/f/3rtfmsm5kb?hide_header=true&hide_menus=false",
             1078: "https://files.fm/f/feryb69utw?hide_header=true&hide_menus=false",
             1079: "https://files.fm/f/hh8ds2eqkj?hide_header=true&hide_menus=false",
-            1080: "https://megamax.me/e/IWDRMMVnZBioo",
-            1081: "https://megamax.me/e/aiczP8ZOyRd6Y",
-            1082: "https://megamax.me/e/HiSwqTGAQ4CQ5",
-            1083: "https://megamax.me/e/JTGBHV7gG2m59",
-            1084: "https://megamax.me/e/hEaWwa8zla2aS",
+            1080: "https://videa.hu/player?v=7lUHiODF8oVbm1i7",//https://megamax.me/e/IWDRMMVnZBioo
+            1081: "https://videa.hu/player?v=0A4KvL326G1L09aj",//https://megamax.me/e/aiczP8ZOyRd6Y
+            1082: "https://videa.hu/player?v=FHSUNdtHXihnbgih",//https://megamax.me/e/HiSwqTGAQ4CQ5
+            1083: "https://videa.hu/player?v=95IY9I6NXtQIJaW6",//https://megamax.me/e/JTGBHV7gG2m59
+            1084: "https://videa.hu/player?v=qgxdkzuJFueUWCl2",//https://megamax.me/e/hEaWwa8zla2aS
             1085: "https://files.fm/f/wrram42e77?hide_header=true&hide_menus=false",
             1086: "https://files.fm/f/pwgnsp3ju5?hide_header=true&hide_menus=false",
-            1087: "https://megamax.me/e/33gC6mDWVIG2g",
-            1088: "https://megamax.me/e/lm7t0HBhpadoQ",
-            1089: "https://megamax.me/e/ajCaW5YZtXuZe",
-            1090: "https://megamax.me/e/5QbZzkjilxwZg",
-            1091: "https://megamax.me/e/bPm75gilVckGM",
-            1092: "https://megamax.me/e/LTosao3rLMViL",
-            1093: "https://megamax.me/e/YKObFWMmYXYQW",
-            1094: "https://megamax.me/e/z3CVoLydWFUnc",
-            1095: "https://megamax.me/e/8eSIczfKBnQ0r",
-            1096: "https://megamax.me/e/8J1YQK6ergjTH",
-            1097: "https://megamax.me/e/zzjURaxrEZWBD",
+            1087: "https://videa.hu/player?v=jC3B20AGW7Z16zKX",//https://megamax.me/e/33gC6mDWVIG2g
+            1088: "https://videa.hu/player?v=BlJBsExSamrzIc6S",//https://megamax.me/e/lm7t0HBhpadoQ
+            1089: "https://videa.hu/player?v=74m660gMSs3J25UU",//https://megamax.me/e/ajCaW5YZtXuZe
+            1090: "https://videa.hu/player?v=QkJEUrm5w8d7ecv3",//https://megamax.me/e/5QbZzkjilxwZg
+            1091: "https://videa.hu/player?v=OAGvCcmy5oing2OC",//https://megamax.me/e/bPm75gilVckGM
+            1092: "https://videa.hu/player?v=9UpSPIaFI1CI5H8o",//https://megamax.me/e/LTosao3rLMViL
+            1093: "https://videa.hu/player?v=TV4TEb0ceSFj9lk2",//https://megamax.me/e/YKObFWMmYXYQW
+            1094: "https://videa.hu/player?v=Q4Ujnznl4z0bxPRg",//https://megamax.me/e/z3CVoLydWFUnc
+            1095: "https://videa.hu/player?v=b1bexO1x7hFvGRcn",//https://megamax.me/e/8eSIczfKBnQ0r
+            1096: "https://videa.hu/player?v=T7XHMolN3penpLaN",//https://megamax.me/e/8J1YQK6ergjTH
+            1097: "https://videa.hu/player?v=lC5QmOuSQrkA4KIV",//https://megamax.me/e/zzjURaxrEZWBD
             1098: "https://files.fm/f/nzyb5v2eb4?hide_header=true&hide_menus=false",
             1099: "https://files.fm/f/ewwujcfbyc?hide_header=true&hide_menus=false",
             1100: "https://videa.hu/player?f=8.2500879.2306131",
