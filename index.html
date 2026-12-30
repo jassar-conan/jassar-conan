@@ -5053,6 +5053,63 @@
                 animation: none !important
             }
         }
+
+        /* ══════ مشغل GG الخاص (MP4 / HLS / الروابط المباشرة) ══════ */
+        .gg{position:absolute;inset:0;z-index:3;direction:ltr;display:none;color:#fff;font-family:'Cairo',sans-serif;user-select:none;-webkit-user-select:none;overflow:hidden;container-type:inline-size}
+        .gg.on{display:block}
+        .gg-surface{position:absolute;inset:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+        .gg button{font-family:inherit;color:#fff;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+        .gg-shade{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,rgba(3,4,16,.92));pointer-events:none;transition:opacity .3s}
+        .gg-bar{position:absolute;left:10px;right:10px;bottom:10px;padding:4px 12px 6px;background:rgba(10,14,30,.72);border:1px solid rgba(255,255,255,.1);border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(0,0,0,.45);transition:opacity .3s,transform .3s,visibility .3s}
+        .gg.idle .gg-bar,.gg.idle .gg-shade{opacity:0;visibility:hidden}
+        .gg.idle .gg-bar{transform:translateY(12px)}
+        .gg.idle .gg-surface{cursor:none}
+        .gg-seek{position:relative;height:22px;cursor:pointer;touch-action:none}
+        .gg-track{position:absolute;left:0;right:0;top:9px;height:4px;border-radius:4px;background:rgba(255,255,255,.16);transition:height .15s,top .15s}
+        .gg-seek:hover .gg-track{height:6px;top:8px}
+        .gg-buf,.gg-done{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:4px}
+        .gg-buf{background:rgba(255,255,255,.28)}
+        .gg-done{background:linear-gradient(90deg,#e8192c,#ff2d42 60%,#06d6f0);box-shadow:0 0 10px rgba(232,25,44,.7)}
+        .gg-knob{position:absolute;top:50%;left:0;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(232,25,44,.45)}
+        .gg-tip{position:absolute;bottom:22px;transform:translateX(-50%);padding:2px 8px;border-radius:6px;background:#030410;border:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:700;opacity:0;pointer-events:none;white-space:nowrap}
+        .gg-seek:hover .gg-tip{opacity:1}
+        .gg-row{display:flex;align-items:center;gap:2px}
+        .gg .gg-btn{min-width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;transition:background .2s,color .2s}
+        .gg .gg-btn:hover{background:rgba(232,25,44,.22);color:#ff8a97}
+        .gg-time{font-size:12px;font-weight:700;padding:0 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+        .gg-time span{opacity:.55}
+        .gg-gap{flex:1}
+        .gg-vol{width:74px;accent-color:#e8192c;cursor:pointer}
+        .gg-center{position:absolute;top:42%;left:50%;width:72px;height:72px;margin:-36px 0 0 -36px;pointer-events:none}
+        .gg .gg-big{position:absolute;inset:0;width:100%;border-radius:50%;background:linear-gradient(135deg,#e8192c,#a00d1a);font-size:24px;box-shadow:0 0 0 8px rgba(232,25,44,.18),0 0 40px rgba(232,25,44,.6);pointer-events:auto;display:none}
+        .gg.paused:not(.buffering):not(.failed) .gg-big{display:block}
+        .gg-spin{position:absolute;inset:8px;border-radius:50%;border:3px solid rgba(255,255,255,.14);border-top-color:#e8192c;border-right-color:#06d6f0;animation:ggspin .7s linear infinite;display:none}
+        .gg.buffering:not(.failed) .gg-spin{display:block}
+        @keyframes ggspin{to{transform:rotate(360deg)}}
+        .gg-flash{position:absolute;top:35%;padding:8px 14px;border-radius:30px;background:rgba(3,4,16,.75);font-size:13px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .2s}
+        .gg-flash.show{opacity:1}
+        .gg-menu{position:absolute;right:10px;bottom:84px;max-height:calc(100% - 92px);overflow-y:auto;min-width:130px;padding:6px;background:rgba(10,14,30,.96);border:1px solid rgba(255,255,255,.12);border-radius:12px;display:none;direction:rtl;z-index:2}
+        .gg-menu.open{display:block}
+        .gg-menu b{display:block;font-size:11px;color:#06d6f0;padding:4px 10px}
+        .gg .gg-menu button{display:block;width:100%;text-align:right;padding:4px 10px;border-radius:7px;font-size:12px;font-weight:700}
+        .gg .gg-menu button:hover{background:rgba(255,255,255,.08)}
+        .gg .gg-menu button.sel{background:rgba(232,25,44,.25);color:#ff8a97}
+        .gg-error{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12px;background:rgba(3,4,16,.94);direction:rtl;font-size:13px;font-weight:700}
+        .gg.failed .gg-error{display:flex}
+        .gg.failed .gg-bar,.gg.failed .gg-shade{display:none}
+        .gg-error i{font-size:28px;color:#f5c518}
+        .gg-error div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+        .gg-error a,.gg .gg-error button{padding:7px 16px;border-radius:30px;background:linear-gradient(135deg,#e8192c,#a00d1a);color:#fff;text-decoration:none;font-size:12px;font-weight:800}
+        .player-frame:fullscreen{padding:0;width:100%;height:100%;border-radius:0}
+        .player-frame:-webkit-full-screen{padding:0;width:100%;height:100%;border-radius:0}
+        @container (max-width:520px){
+            .gg-bar{left:4px;right:4px;bottom:4px;padding:0 6px 2px;border-radius:12px}
+            .gg .gg-btn{min-width:30px;height:30px;font-size:12px}
+            .gg-vol,.gg .gg-skip,.gg .gg-pip{display:none}
+            .gg-time{font-size:10px;padding:0 4px}
+            .gg-center{width:56px;height:56px;margin:-28px 0 0 -28px}
+            .gg-menu{bottom:62px;max-height:calc(100% - 68px)}
+        }
     </style>
 </head>
 
@@ -5629,8 +5686,39 @@
             <div class="server-tabs" id="serverTabs"></div>
             <div class="player-frame-wrap">
                 <div class="player-frame" id="playerFrame">
-                    <video id="nativePlayer" style="display:none" controls playsinline webkit-playsinline></video>
+                    <video id="nativePlayer" style="display:none" playsinline webkit-playsinline preload="metadata"></video>
+                    <div class="gg paused" id="gg">
+                        <div class="gg-surface" id="ggSurface"></div>
+                        <div class="gg-shade"></div>
+                        <div class="gg-center"><div class="gg-spin"></div><button type="button" class="gg-big" data-act="play" aria-label="تشغيل"><i class="fas fa-play"></i></button></div>
+                        <div class="gg-flash" id="ggFlash"></div>
+                        <div class="gg-menu" id="ggMenu"></div>
+                        <div class="gg-bar" id="ggBar">
+                            <div class="gg-seek" id="ggSeek" role="slider" aria-label="موضع المشاهدة" tabindex="0">
+                                <div class="gg-track"><div class="gg-buf" id="ggBuf"></div><div class="gg-done" id="ggDone"></div><div class="gg-knob" id="ggKnob"></div></div>
+                                <div class="gg-tip" id="ggTip">0:00</div>
+                            </div>
+                            <div class="gg-row">
+                                <button type="button" class="gg-btn" data-act="play" id="ggPlay" title="تشغيل / إيقاف (مسافة)"><i class="fas fa-play"></i></button>
+                                <button type="button" class="gg-btn gg-skip" data-act="back" title="رجوع 10 ثوانٍ (←)"><i class="fas fa-rotate-left"></i></button>
+                                <button type="button" class="gg-btn gg-skip" data-act="fwd" title="تقديم 10 ثوانٍ (→)"><i class="fas fa-rotate-right"></i></button>
+                                <button type="button" class="gg-btn" data-act="mute" id="ggMute" title="كتم الصوت (M)"><i class="fas fa-volume-high"></i></button>
+                                <input type="range" class="gg-vol" id="ggVol" min="0" max="1" step="0.05" value="1" aria-label="مستوى الصوت">
+                                <div class="gg-time"><b id="ggCur">0:00</b> <span id="ggDur">/ 0:00</span></div>
+                                <div class="gg-gap"></div>
+                                <button type="button" class="gg-btn" data-act="menu" id="ggRate" title="السرعة والجودة">1x</button>
+                                <button type="button" class="gg-btn gg-pip" data-act="pip" id="ggPip" title="نافذة عائمة"><i class="fas fa-clone"></i></button>
+                                <button type="button" class="gg-btn" data-act="full" id="ggFull" title="ملء الشاشة (F)"><i class="fas fa-expand"></i></button>
+                            </div>
+                        </div>
+                        <div class="gg-error">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            <span>تعذر تشغيل هذا الملف داخل المشغل</span>
+                            <div><button type="button" data-act="retry">إعادة المحاولة</button><a id="ggOpen" target="_blank" rel="noopener noreferrer">فتح الرابط مباشرة</a></div>
+                        </div>
+                    </div>
                     <iframe id="player" src="about:blank" title="مشغل الأفلام" allowfullscreen
+                        sandbox="allow-scripts allow-same-origin allow-presentation"
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         referrerpolicy="no-referrer-when-downgrade" scrolling="no"></iframe>
                     <div class="player-loading" id="pLoading" role="status" aria-live="polite">
@@ -5652,8 +5740,9 @@
             </div>
             <div class="pn-keys">
                 <span><kbd>ESC</kbd> إغلاق</span>
-                <span><kbd>←</kbd> السابق</span>
-                <span><kbd>→</kbd> التالي</span>
+                <span><kbd>←</kbd> <kbd>→</kbd> تنقل / تقديم 10 ثوانٍ</span>
+                <span><kbd>Space</kbd> تشغيل</span>
+                <span><kbd>F</kbd> ملء الشاشة</span>
             </div>
             <div class="swipe-hint"><i class="fas fa-arrows-left-right"></i> اسحب يميناً أو يساراً للتنقل</div>
             <div class="similar-sec">
@@ -5978,7 +6067,7 @@
             "https://ccdko80.com/videos/conanm/conan-M-26-1080p.mp4",
             "https://ccdko80.com/videos/conanm/conan-M-27-1080p.mp4",
             "https://mega.nz/embed/K7YUFKqQ#AjHO3LfFg7rm0SitW9wgwrmb8S5uZu5aBxKIabnw--U",
-            "https://drive.google.com/file/d/1uI5Cb0gcKS8x2mqorbIQvuoQ-0-RAWYh/preview",
+            "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/sp/hls/83dbb5b1-62f0-4936-9c61-a5f59300cf06/playlist.m3u8",
         ];
         const DUB2 = [
             "https://ccdko80.com/videos/cmov/c-Movie-01-ar-720p.mp4",//1
@@ -6005,7 +6094,7 @@
             "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/sp/hls/6da998a0-ea27-4965-bc7a-a8e45acb279c/playlist.m3u8",
             "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/sp/hls/cfafa5e7-2c1e-43e8-8c38-da04958e4a9b/playlist.m3u8",
             "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/sp/hls/dc56fcf2-1706-4b2a-ae19-44ca81b30acb/playlist.m3u8",
-            "",
+            "https://files.fm/f/kkvcjv5865ts8q4a?hide_header=true&hide_menus=false",
         ];
 
         /* ══════════════════════════════════════════════════
@@ -6035,8 +6124,8 @@
             "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/hls/13799/playlist.m3u8?cache=bypass",//17
             "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/hls/13800/playlist.m3u8?cache=bypass",//18
             "https://liiivideo.com/embed-fmlgbvnqqanh.html",//19
-            "https://u.pcloud.link/publink/show?code=XZjp0U0ZalsYy2EqhCm1sBgnMUKTh87qzlAV",//20
-            "https://u.pcloud.link/publink/show?code=XZXH0U0Zedsyv8m3t2S6YP2ne62uKYbOs8y0",//21
+            "https://server.sanime.net/Video3/2092/1.mp4",//20
+            "https://server.sanime.net/Video3/2550/1.mp4",//21
             "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/sp/hls/3b62c241-f83c-4ff0-a795-9105fe1ef890/playlist.m3u8",//22
             "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/sp/hls/d2160594-7dfb-4a8a-ac86-8b1ab10bb2a0/playlist.m3u8",//23
             "https://hidden-butterfly-bc8a.jsaralrabee12710.workers.dev/api/sp/hls/967c4e69-04d3-4dba-8fd3-b2aa1d13ced6/playlist.m3u8",//24
@@ -6075,7 +6164,7 @@
             "https://files.fm/f/xmj7gacebx?hide_header=true&hide_menus=false", //26
             "https://files.fm/f/wss4yych5h?hide_header=true&hide_menus=false", //27
             "https://files.fm/f/8mc4a6fect?hide_header=true&hide_menus=false", //28
-            "" //29
+            "https://v2.hyperwatching.com/p/un0qPR2vKUSV" //29
         ];
 
         ////////////======================== غير ذلك ========================
@@ -6125,7 +6214,7 @@
             "",
             "https://www.animesilver.net/embed?md=WyJodHRwczpcL1wvd3d3Lm1lZGlhZmlyZS5jb21cL2ZpbGVcL3NreXl5MjJkMmQ3djRvYyJd",
             "",
-            "https://cdn2.runtv.cam/DetectiveConan/DetectiveConan-30-2026_SD.mp4",
+            "https://server.sanime.net/Video/11996/1.mp4",
             "https://files.fm/f/mxekzb8sbu?hide_header=true&hide_menus=false",
             "https://u.pcloud.link/publink/show?code=XZoSte5ZcFyisCXcGgJhh62AG1dNoHSmS9sV",
         ];
@@ -6441,7 +6530,24 @@
         let scrollObserver = null;
         let tiltListenersAttached = false;
 
+        /* ★ حفظ مكان الزائر في الصفحة قبل فتح المشغل وإرجاعه إليه بعد الإغلاق */
+        let _savedScrollY = 0;
+        function rememberPlace() {
+            if (document.body.classList.contains('player-open')) return;/* تنقل بين الأفلام والمشغل مفتوح */
+            _savedScrollY = window.scrollY;
+            /* زر الرجوع في الجوال يغلق المشغل بدل مغادرة الصفحة */
+            try {
+                history.scrollRestoration = 'manual';
+                if (!(history.state && history.state.ggPlayer)) history.pushState({ ggPlayer: true }, '');
+            } catch (e) { }
+        }
+        window.addEventListener('popstate', () => {
+            if (document.getElementById('overlay').classList.contains('open')) closePlayer();
+            else setTimeout(() => { history.scrollRestoration = 'auto' }, 100);
+        });
+
         function freezeBackground() {
+            rememberPlace();/* يجب أن يسبق التجميد لأنه يغير ارتفاع الصفحة */
             /* 1 — إيقاف حلقة الجسيمات بالكامل */
             if (particlesAnimId) { cancelAnimationFrame(particlesAnimId); particlesAnimId = null }
             /* 2 — فصل IntersectionObserver */
@@ -6556,7 +6662,14 @@
         /* ══════════════════════════════════════════════════
            ★★★ المشغل — مع تجميد الخلفية ★★★
         ══════════════════════════════════════════════════ */
-        const playerIframe = document.getElementById('player');
+        let playerIframe = document.getElementById('player');
+        /* إطار جديد لكل رابط: تغيير src مباشرة يضيف سجلاً في المتصفح ويخرب زر الرجوع */
+        function setFrameSrc(url) {
+            const f = playerIframe.cloneNode(false);
+            f.src = url;
+            playerIframe.replaceWith(f);
+            playerIframe = f;
+        }
         const nativePlayer = document.getElementById('nativePlayer');
         let hlsInstance = null;
         let _loadToken = 0; /* لمنع تعارض التحميلات غير المتزامنة عند التنقل السريع */
@@ -6610,7 +6723,7 @@
             if (hlsInstance) { try { hlsInstance.destroy() } catch (e) { } hlsInstance = null }
             nativePlayer.ontimeupdate = null;
             nativePlayer.pause(); nativePlayer.removeAttribute('src'); nativePlayer.load(); nativePlayer.style.display = 'none';
-            playerIframe.src = 'about:blank'; playerIframe.style.display = 'block'; playerIframe.onload = null;
+            setFrameSrc('about:blank'); playerIframe.style.display = 'block'; playerIframe.onload = null;
         }
 
         function showPlayerUnavailable(show) {
@@ -6644,6 +6757,230 @@
         }
         attachResumeTracking();
 
+        /* ══════════════════════════════════════════════════
+           ★ مشغل GG الخاص — يعمل فوق nativePlayer
+        ══════════════════════════════════════════════════ */
+        const GGPlayer = (function () {
+            const $ = id => document.getElementById(id);
+            const v = nativePlayer, box = $('gg'), frame = $('playerFrame'), seek = $('ggSeek'), menu = $('ggMenu');
+            const RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
+            let idleTimer = null, flashTimer = null, tapTimer = null, lastTap = 0, dragging = false, dragPos = 0, src = '';
+            let rate = parseFloat(lsGet('gg_rate', '1')) || 1;
+            const savedVol = parseFloat(lsGet('gg_vol', '1'));
+            v.volume = savedVol >= 0 && savedVol <= 1 ? savedVol : 1;
+
+            const active = () => box.classList.contains('on');
+            const ready = () => isFinite(v.duration) && v.duration > 0;
+            const fmt = t => {
+                t = Math.max(0, Math.floor(t || 0));
+                const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = String(t % 60).padStart(2, '0');
+                return h ? h + ':' + String(m).padStart(2, '0') + ':' + s : m + ':' + s;
+            };
+            const icon = (id, name) => { $(id).querySelector('i').className = 'fas ' + name };
+
+            function wake() {
+                box.classList.remove('idle');
+                clearTimeout(idleTimer);
+                idleTimer = setTimeout(() => {
+                    if (!v.paused && !dragging && !menu.classList.contains('open')) box.classList.add('idle');
+                }, 2800);
+            }
+            function flash(text, side) {
+                const f = $('ggFlash');
+                f.textContent = text;
+                f.style.left = side < 0 ? '12%' : side > 0 ? 'auto' : '42%';
+                f.style.right = side > 0 ? '12%' : 'auto';
+                f.classList.add('show');
+                clearTimeout(flashTimer);
+                flashTimer = setTimeout(() => f.classList.remove('show'), 600);
+            }
+            function paint() {
+                const d = ready() ? v.duration : 0;
+                const pos = dragging ? dragPos : v.currentTime;
+                const p = d ? Math.min(100, pos / d * 100) : 0;
+                $('ggDone').style.width = p + '%';
+                $('ggKnob').style.left = p + '%';
+                $('ggCur').textContent = fmt(pos);
+                $('ggDur').textContent = '/ ' + fmt(d);
+                let end = 0;
+                for (let i = 0; i < v.buffered.length; i++) if (v.buffered.start(i) <= v.currentTime + 1) end = Math.max(end, v.buffered.end(i));
+                $('ggBuf').style.width = (d ? Math.min(100, end / d * 100) : 0) + '%';
+            }
+            const toggle = () => { if (v.paused) v.play().catch(() => { }); else v.pause() };
+            function skip(sec) {
+                if (!ready()) return;
+                v.currentTime = Math.max(0, Math.min(v.duration, v.currentTime + sec));
+                flash((sec > 0 ? '+' : '−') + Math.abs(sec) + 's', Math.sign(sec));
+                wake();
+            }
+            function fullscreen() {
+                const cur = document.fullscreenElement || document.webkitFullscreenElement;
+                if (cur) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return }
+                const req = frame.requestFullscreen || frame.webkitRequestFullscreen;
+                if (req) {
+                    Promise.resolve(req.call(frame)).then(() => {
+                        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => { });
+                    }).catch(() => { });
+                } else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();/* آيفون */
+            }
+            function setRate(r) {
+                rate = r; v.playbackRate = r; v.defaultPlaybackRate = r;
+                lsSet('gg_rate', String(r));
+                $('ggRate').textContent = r + 'x';
+            }
+            function buildMenu() {
+                menu.innerHTML = '';
+                const add = (label, selected, fn) => {
+                    const b = document.createElement('button');
+                    b.type = 'button'; b.textContent = label; if (selected) b.className = 'sel';
+                    b.onclick = () => { fn(); menu.classList.remove('open'); wake() };
+                    menu.appendChild(b);
+                };
+                const title = t => { const e = document.createElement('b'); e.textContent = t; menu.appendChild(e) };
+                if (hlsInstance && hlsInstance.levels && hlsInstance.levels.length > 1) {
+                    title('الجودة');
+                    add('تلقائي', hlsInstance.autoLevelEnabled, () => hlsInstance.currentLevel = -1);
+                    hlsInstance.levels.forEach((l, i) => add(l.height ? l.height + 'p' : 'مستوى ' + (i + 1),
+                        !hlsInstance.autoLevelEnabled && hlsInstance.currentLevel === i, () => hlsInstance.currentLevel = i));
+                }
+                title('السرعة');
+                RATES.forEach(r => add(r + 'x', r === rate, () => setRate(r)));
+            }
+
+            const actions = {
+                play: toggle,
+                back: () => skip(-10),
+                fwd: () => skip(10),
+                mute: () => { v.muted = !v.muted; if (!v.muted && !v.volume) v.volume = 0.5 },
+                menu: () => { if (!menu.classList.contains('open')) buildMenu(); menu.classList.toggle('open') },
+                pip: () => {
+                    if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => { });
+                    else v.requestPictureInPicture().catch(() => toast('النافذة العائمة غير متاحة حالياً', 'warn'));
+                },
+                full: fullscreen,
+                retry: () => { if (src) loadInPlayer(src) }
+            };
+            box.addEventListener('click', e => {
+                const b = e.target.closest('[data-act]');
+                if (!b) return;
+                actions[b.dataset.act](); b.blur(); wake();
+            });
+
+            /* النقر على الشاشة: ماوس = تشغيل/إيقاف، لمس = إظهار الأزرار، ونقرتان على الجوانب = تقديم/رجوع */
+            $('ggSurface').addEventListener('pointerup', e => {
+                if (menu.classList.contains('open')) { menu.classList.remove('open'); wake(); return }
+                const now = Date.now(), double = now - lastTap < 300;
+                lastTap = double ? 0 : now;
+                clearTimeout(tapTimer);
+                if (double) {
+                    const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width;
+                    if (e.pointerType !== 'mouse' && x < 0.35) skip(-10);
+                    else if (e.pointerType !== 'mouse' && x > 0.65) skip(10);
+                    else fullscreen();
+                    return;
+                }
+                const wasIdle = box.classList.contains('idle');
+                tapTimer = setTimeout(() => {
+                    if (e.pointerType === 'mouse') { toggle(); wake() }
+                    else if (wasIdle || v.paused) wake();
+                    else box.classList.add('idle');
+                }, 250);
+            });
+            box.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') wake() });
+            $('ggBar').addEventListener('pointerdown', wake);
+
+            /* شريط التقدم */
+            const posFrom = e => {
+                const r = seek.getBoundingClientRect();
+                return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+            };
+            seek.addEventListener('pointerdown', e => {
+                if (!ready()) return;
+                dragging = true; seek.setPointerCapture(e.pointerId);
+                dragPos = posFrom(e) * v.duration; paint();
+            });
+            seek.addEventListener('pointermove', e => {
+                if (!ready()) return;
+                const x = posFrom(e);
+                $('ggTip').style.left = Math.max(4, Math.min(96, x * 100)) + '%';
+                $('ggTip').textContent = fmt(x * v.duration);
+                if (dragging) { dragPos = x * v.duration; paint(); wake() }
+            });
+            seek.addEventListener('pointerup', () => { if (dragging) { dragging = false; v.currentTime = dragPos; wake() } });
+            seek.addEventListener('pointercancel', () => { dragging = false });
+
+            /* منع سحب شريط التقدم من تغيير الفيلم على الجوال */
+            ['touchstart', 'touchend', 'touchmove'].forEach(n => box.addEventListener(n, e => e.stopPropagation(), { passive: true }));
+
+            const vol = $('ggVol');
+            vol.addEventListener('input', () => { v.volume = +vol.value; v.muted = !v.volume });
+            vol.addEventListener('change', () => vol.blur());
+
+            v.addEventListener('volumechange', () => {
+                const level = v.muted ? 0 : v.volume;
+                vol.value = level;
+                icon('ggMute', !level ? 'fa-volume-xmark' : level < 0.5 ? 'fa-volume-low' : 'fa-volume-high');
+                lsSet('gg_vol', String(v.volume));
+            });
+            const playState = () => {
+                box.classList.toggle('paused', v.paused);
+                icon('ggPlay', v.paused ? 'fa-play' : 'fa-pause');
+                box.querySelector('.gg-big').setAttribute('aria-label', v.paused ? 'تشغيل' : 'إيقاف');
+                wake();
+            };
+            v.addEventListener('play', playState);
+            v.addEventListener('pause', () => { box.classList.remove('buffering'); playState() });
+            ['timeupdate', 'progress', 'durationchange', 'seeked'].forEach(n => v.addEventListener(n, paint));
+            ['loadstart', 'waiting', 'seeking'].forEach(n => v.addEventListener(n, () => box.classList.add('buffering')));
+            ['playing', 'canplay', 'seeked'].forEach(n => v.addEventListener(n, () => box.classList.remove('buffering')));
+            v.addEventListener('loadstart', () => { box.classList.remove('failed'); menu.classList.remove('open'); setRate(rate); playState(); paint() });
+            v.addEventListener('error', () => {
+                if (!v.getAttribute('src')) return;
+                box.classList.remove('buffering'); box.classList.add('failed');
+                $('ggOpen').href = src;
+            });
+
+            /* يظهر المشغل فقط عندما يكون الفيديو المباشر ظاهراً (وليس iframe) */
+            new MutationObserver(() => {
+                const on = v.style.display !== 'none';
+                if (on === active()) return;
+                box.classList.toggle('on', on);
+                if (on) { wake(); return }
+                box.classList.remove('buffering', 'failed', 'idle');
+                menu.classList.remove('open');
+                dragging = false; clearTimeout(tapTimer);
+                if (document.fullscreenElement === frame) document.exitFullscreen().catch(() => { });
+            }).observe(v, { attributes: true, attributeFilter: ['style'] });
+
+            ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => document.addEventListener(n, () => {
+                const full = (document.fullscreenElement || document.webkitFullscreenElement) === frame;
+                icon('ggFull', full ? 'fa-compress' : 'fa-expand');
+                if (!full && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock() } catch (e) { } }
+                wake();
+            }));
+            if (!document.pictureInPictureEnabled) $('ggPip').remove();
+            if (/iphone|ipad|ipod/i.test(navigator.userAgent)) vol.remove();/* iOS يتحكم بالصوت من أزرار الجهاز */
+            setRate(rate);
+
+            /* اختصارات لوحة المفاتيح — تعيد true إذا استُهلك الزر */
+            function key(e) {
+                if (!active() || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return false;
+                if ((e.code === 'Space' || e.key === 'Enter') && e.target.closest && e.target.closest('button,a,[role=button]')) return false;
+                const k = e.code;
+                if (k === 'Space' || k === 'KeyK') toggle();
+                else if (k === 'ArrowLeft') skip(-10);
+                else if (k === 'ArrowRight') skip(10);
+                else if (k === 'ArrowUp') { v.muted = false; v.volume = Math.min(1, v.volume + 0.1); flash(Math.round(v.volume * 100) + '%', 0) }
+                else if (k === 'ArrowDown') { v.volume = Math.max(0, v.volume - 0.1); flash(Math.round(v.volume * 100) + '%', 0) }
+                else if (k === 'KeyM') actions.mute();
+                else if (k === 'KeyF') fullscreen();
+                else return false;
+                e.preventDefault(); wake();
+                return true;
+            }
+            return { key, setSource: u => { src = u } };
+        })();
+
         function restartFromStart() {
             if (_resumeKey) lsDel(_resumeKey);
             const rb = document.getElementById('restartBtn'); if (rb) rb.style.display = 'none';
@@ -6674,12 +7011,14 @@
             const next = tabs.find(t => t.dataset.url && !_fallbackTried.has(t.dataset.url));
             if (next) {
                 toast('تعذر التشغيل على السيرفر الحالي — تحويل تلقائي لسيرفر آخر...', 'warn');
-                setTimeout(() => next.click(), 500);
+                const token = _loadToken;/* لا تحوّل إذا أُغلق المشغل أو تغيّر الفيلم خلال الانتظار */
+                setTimeout(() => { if (token === _loadToken) next.click() }, 500);
                 return true;
             }
             return false;
         }
 
+        let _loadListeners = null;/* لإلغاء مستمعي التحميل السابق */
         function loadInPlayer(rawUrl) {
             const myToken = ++_loadToken;
             showPlayerUnavailable(false);
@@ -6688,6 +7027,10 @@
             loading.classList.remove('hide');
             const urlType = detectUrlType(cleanUrl);
             stopAllPlayback();
+            if (_loadListeners) _loadListeners.abort();
+            _loadListeners = new AbortController();
+            const signal = _loadListeners.signal;
+            GGPlayer.setSource(cleanUrl);
 
             const iframeFallback = () => {
                 if (myToken !== _loadToken) return;
@@ -6695,7 +7038,7 @@
                 setTimeout(() => {
                     if (myToken !== _loadToken) return;
                     playerIframe.setAttribute('referrerpolicy', 'no-referrer');
-                    playerIframe.src = cleanUrl;
+                    setFrameSrc(cleanUrl);
                     playerIframe.onload = () => { loading.classList.add('hide') };
                     setTimeout(() => loading.classList.add('hide'), 6000);
                 }, 150);
@@ -6703,14 +7046,14 @@
 
             const attachNative = () => {
                 /* استئناف الموضع المحفوظ بعد جهوزية البيانات */
-                nativePlayer.addEventListener('loadedmetadata', () => { tryResume(); loading.classList.add('hide') }, { once: true });
+                nativePlayer.addEventListener('loadedmetadata', () => { tryResume(); loading.classList.add('hide') }, { once: true, signal });
                 nativePlayer.addEventListener('error', () => {
                     /* ★ تحويل تلقائي للسيرفر التالي عند فشل التحميل */
                     if (!autoFallbackServer(cleanUrl)) {
                         toast('فشل تحميل الفيديو — جرب سيرفر آخر', 'warn');
                         loading.classList.add('hide')
                     }
-                }, { once: true });
+                }, { once: true, signal });
             };
 
             if (urlType === 'hls') {
@@ -6740,7 +7083,7 @@
                                 }
                             });
                             hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => {
-                                nativePlayer.addEventListener('loadedmetadata', () => { tryResume(); loading.classList.add('hide') }, { once: true });
+                                nativePlayer.addEventListener('loadedmetadata', () => { tryResume(); loading.classList.add('hide') }, { once: true, signal });
                                 nativePlayer.play().catch(() => { });
                             });
                             hlsInstance.loadSource(cleanUrl);
@@ -6753,7 +7096,7 @@
                 nativePlayer.style.display = 'block'; playerIframe.style.display = 'none';
                 nativePlayer.src = cleanUrl;
                 attachNative();
-                nativePlayer.addEventListener('canplay', () => { loading.classList.add('hide') }, { once: true });
+                nativePlayer.addEventListener('canplay', () => { loading.classList.add('hide') }, { once: true, signal });
                 nativePlayer.play().catch(() => { });
             } else {
                 playerIframe.style.display = 'block'; nativePlayer.style.display = 'none';
@@ -6761,7 +7104,7 @@
                     if (myToken !== _loadToken) return;
                     const isGDrive = cleanUrl.includes('drive.google.com');
                     playerIframe.setAttribute('referrerpolicy', isGDrive ? 'no-referrer-when-downgrade' : 'no-referrer');
-                    playerIframe.src = cleanUrl;
+                    setFrameSrc(cleanUrl);
                     playerIframe.onload = () => { loading.classList.add('hide') };
                     setTimeout(() => loading.classList.add('hide'), 6000);
                 }, 150);
@@ -6923,7 +7266,7 @@
             loading.classList.remove('hide');
             playerIframe.style.display = 'block'; nativePlayer.style.display = 'none';
             setTimeout(() => {
-                playerIframe.src = url;
+                setFrameSrc(url);
                 playerIframe.onload = () => { loading.classList.add('hide') };
                 setTimeout(() => loading.classList.add('hide'), 6000);
             }, 200);
@@ -6940,6 +7283,7 @@
          * ★ إغلاق المشغل — يُعيد تشغيل الخلفية
          */
         function closePlayer() {
+            _loadToken++;
             stopAllPlayback();
             _resumeKey = '';
             showPlayerUnavailable(false);
@@ -6947,7 +7291,11 @@
             document.body.classList.remove('player-open');
 
             /* ★★★ إعادة تشغيل الخلفية بعد الإغلاق ★★★ */
-            requestAnimationFrame(() => { unfreezeBackground() });
+            requestAnimationFrame(() => {
+                unfreezeBackground();
+                window.scrollTo({ top: _savedScrollY, behavior: 'instant' });
+                if (history.state && history.state.ggPlayer) history.back();
+            });
         }
 
         function overlayClick(e) { if (e.target === document.getElementById('overlay')) closePlayer() }
@@ -6987,6 +7335,7 @@
                 if (inp && inp.value) { clearSearch(); return }
             }
             if (document.getElementById('overlay').classList.contains('open')) {
+                if (GGPlayer.key(e)) return;
                 if (e.key === 'ArrowRight') navigateMovie(1);
                 if (e.key === 'ArrowLeft') navigateMovie(-1);
             }
